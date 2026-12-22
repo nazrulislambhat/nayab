@@ -17,7 +17,7 @@ export function Hero() {
       <motion.div className="absolute inset-0" style={reduce ? undefined : { y }}>
         <Image
           src="/images/hero-living.jpg"
-          alt="Double-height living room in limestone and fluted walnut"
+          alt="Double-height living room with tall windows, a staircase and a sculptural chandelier"
           fill
           priority
           sizes="100vw"
