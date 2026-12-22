@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/* Nayab Spaces design tokens — quiet luxury, square corners, warm naturals. */
+:root {
+  --ivory: #f3eee4; /* page background */
+  --paper: #eae3d6; /* alternate light surface */
+  --ink: #15110d; /* primary text, dark sections, buttons */
+  --espresso-2: #1f1a15; /* hover on dark cards */
+  --olive: #2c3628; /* estimator section, accent blocks */
+  --brass: #c4a46c; /* accent on DARK backgrounds only */
+  --brass-dark: #74592b; /* accent text on LIGHT backgrounds */
+  --champagne: #e2cfa6; /* eyebrows on dark / olive / hero */
+  --cream-hi: #e8d7b4; /* italic headline accent on hero */
+  --muted: #5a5348; /* secondary text on light */
+  --soft: #bfb6a6; /* secondary text on dark */
+  --line: #d6ccbb; /* 1px rules on light */
+  --line-dark: #3d362e; /* 1px rules on dark */
+  --input-line: #a79e8e; /* input underline */
+  --pill-line: #6f7a67; /* estimator pill border on olive */
+  --olive-text: #d9d3c3; /* body text on olive */
+  --whatsapp: #25d366;
+  --whatsapp-ink: #0b2a16;
+
+  --ease-luxe: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-espresso-2: var(--espresso-2);
+  --color-olive: var(--olive);
+  --color-brass: var(--brass);
+  --color-brass-dark: var(--brass-dark);
+  --color-champagne: var(--champagne);
+  --color-cream-hi: var(--cream-hi);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-line-dark: var(--line-dark);
+  --color-input-line: var(--input-line);
+  --color-pill-line: var(--pill-line);
+  --color-olive-text: var(--olive-text);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-ink: var(--whatsapp-ink);
+
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jost), Arial, sans-serif;
+
+  --ease-luxe: var(--ease-luxe);
+
+  /* No rounded corners anywhere in this brand. */
+  --radius-*: initial;
+
+  /* 1440px design width: 1296px content + 72px gutters. */
+  --container-site: 1440px;
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-jost), Arial, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Signature motion. Every element's final look is its normal style; keyframes only describe the start. */
+@keyframes kenburns {
+  from {
+    transform: scale(1.14);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes ring {
+  from {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+}
+
+.anim-kenburns {
+  animation: kenburns 14s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+.anim-rise {
+  animation: rise 1.2s var(--ease-luxe) both;
+}
+.anim-marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.anim-marquee-pausable:hover {
+  animation-play-state: paused;
+}
+.anim-ring {
+  animation: ring 2.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-kenburns,
+  .anim-rise,
+  .anim-marquee,
+  .anim-ring {
+    animation: none !important;
+  }
+}
+
+@layer components {
+  .link-underline {
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 6px;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: letter-spacing 0.4s var(--ease-luxe);
+  }
+  .link-underline:hover {
+    letter-spacing: 0.24em;
+  }
+  .container-site {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: auto;
+    padding-inline: 72px;
+  }
+  @media (max-width: 1023px) {
+    .container-site {
+      padding-inline: 32px;
+    }
+  }
+  @media (max-width: 639px) {
+    .container-site {
+      padding-inline: 20px;
+    }
+  }
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+}
