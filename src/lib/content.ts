@@ -13,6 +13,8 @@ export type Project = {
   story: string;
   /** CSS object-position for the card crop. */
   focus?: string;
+  /** Landscape source photo (used for gallery widths). */
+  landscape?: boolean;
 };
 
 export const projects: Project[] = [
@@ -49,6 +51,7 @@ export const projects: Project[] = [
     story:
       "A double-height room in limestone and fluted walnut, planned around how the afternoon sun moves. [PROJECT STORY]",
     focus: "38% 50%",
+    landscape: true,
   },
   {
     slug: "olive-dining-room",
@@ -94,6 +97,7 @@ export const projects: Project[] = [
     story:
       "Floor-to-ceiling walnut shelving, a stone desk and deep olive walls for focused work. [PROJECT STORY]",
     focus: "30% 50%",
+    landscape: true,
   },
   {
     slug: "olive-lounge",
@@ -106,6 +110,7 @@ export const projects: Project[] = [
     story:
       "Olive velvet, walnut panelling and a brass-and-marble bar — a lounge with the calm of a home. [PROJECT STORY]",
     focus: "35% 50%",
+    landscape: true,
   },
 ];
 

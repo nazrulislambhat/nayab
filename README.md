@@ -33,9 +33,11 @@ Open http://localhost:3000.
 
 ## Images
 
-Put the portfolio photos in `public/images/`:
+The portfolio photos live in `public/images/`:
 
 `hero-living.jpg`, `kitchen.jpg`, `bedroom.jpg`, `dining.jpg`, `bath.jpg`, `foyer.jpg`, `study.jpg`, `lounge.jpg`, `materials.jpg`
+
+The current files are **low-resolution example images**. Replace them with full-size exports (about 2000px on the long edge), keeping the same filenames.
 
 ## Environment
 
@@ -57,7 +59,9 @@ src/
     actions/contact.ts   # contact form server action
     globals.css          # tokens, Tailwind theme, global rules
     layout.tsx           # fonts + metadata
-    page.tsx             # home page
+    page.tsx             # home page (composes the sections)
+  components/            # Nav, Hero, Marquees, Intro, Work, Lightbox, Services,
+                         # Process, Estimator, Contact, Footer, WhatsAppWidget, Reveal
   lib/
     content.ts           # projects, services, process, estimator options
     estimate.ts          # estimator types + getEstimateRange() stub
@@ -67,7 +71,8 @@ public/images/           # portfolio photography
 
 ## Roadmap
 
-- [ ] Full landing page: hero, material ticker, work grid + lightbox, studio marquee, services, process, estimator preview, contact, footer
-- [ ] WhatsApp widget
+- [x] Full landing page: hero, material ticker, work grid + lightbox, studio marquee, services, process, estimator preview, contact, footer
+- [x] WhatsApp widget
+- [ ] Replace example photos with full-resolution images
 - [ ] Estimation tool with real rates (`src/lib/estimate.ts`)
 - [ ] Project detail pages

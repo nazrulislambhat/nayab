@@ -92,7 +92,69 @@ body {
   }
 }
 
+/* Signature motion. Every element's final look is its normal style; keyframes only describe the start. */
+@keyframes kenburns {
+  from {
+    transform: scale(1.14);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes ring {
+  from {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+  }
+  to {
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+}
+
+.anim-kenburns {
+  animation: kenburns 14s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+.anim-rise {
+  animation: rise 1.2s var(--ease-luxe) both;
+}
+.anim-marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.anim-marquee-pausable:hover {
+  animation-play-state: paused;
+}
+.anim-ring {
+  animation: ring 2.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-kenburns,
+  .anim-rise,
+  .anim-marquee,
+  .anim-ring {
+    animation: none !important;
+  }
+}
+
 @layer components {
+  .link-underline {
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 6px;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: letter-spacing 0.4s var(--ease-luxe);
+  }
+  .link-underline:hover {
+    letter-spacing: 0.24em;
+  }
   .container-site {
     width: 100%;
     max-width: var(--container-site);

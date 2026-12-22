@@ -1,51 +1,53 @@
-import { services } from "@/lib/content";
+import { Contact } from "@/components/Contact";
+import { Estimator } from "@/components/Estimator";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/Hero";
+import { Intro } from "@/components/Intro";
+import { MaterialTicker, StudioMarquee } from "@/components/Marquees";
+import { Nav } from "@/components/Nav";
+import { Process } from "@/components/Process";
+import { Services } from "@/components/Services";
+import { WhatsAppWidget } from "@/components/WhatsAppWidget";
+import { Work } from "@/components/Work";
 import { site } from "@/lib/site";
 
-// Placeholder home page for the initial commit: brand and tokens only.
-// The full landing page (hero, work, services, process, estimator, contact, WhatsApp widget) is built next.
-// Cached so the prerendered page can reuse it (Cache Components).
-async function copyrightYear() {
-  "use cache";
-  return new Date().getFullYear();
-}
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: site.name,
+  url: site.url,
+  email: site.email,
+  description: site.description,
+  knowsAbout: ["Interior design", "Architectural design", "Construction", "Bespoke joinery"],
+};
 
-export default async function Home() {
-  const year = await copyrightYear();
+export default function Home() {
   return (
-    <main className="flex flex-1 flex-col">
-      <section className="flex flex-1 items-end bg-ink text-ivory">
-        <div className="container-site flex flex-wrap items-end justify-between gap-12 pb-24 pt-40">
-          <div className="max-w-[880px]">
-            <p className="eyebrow mb-7 text-champagne">
-              {services.map((s) => s.title).join(" · ")}
-            </p>
-            <h1 className="font-display text-[clamp(56px,8.4vw,128px)] font-normal leading-[0.95] tracking-[-0.01em]">
-              Rare spaces,
-              <span className="block italic text-cream-hi">quietly made.</span>
-            </h1>
-          </div>
-          <div className="flex max-w-[340px] flex-col gap-7">
-            <p className="text-[17px] leading-[1.7] text-soft">
-              Homes and workplaces shaped with restraint — natural materials,
-              considered light and craft you notice slowly.
-            </p>
-            <a
-              href={`mailto:${site.email}`}
-              className="self-start border-b border-current pb-1.5 text-[13px] uppercase tracking-[0.16em] text-ivory transition-[letter-spacing] duration-400 hover:tracking-[0.24em]"
-            >
-              {site.email}
-            </a>
-          </div>
-        </div>
-      </section>
-      <footer className="border-t border-line-dark bg-ink py-8 text-[13px] text-soft">
-        <div className="container-site flex justify-between gap-6">
-          <span className="font-display text-xl tracking-[0.18em] text-ivory">
-            NAYAB<span className="italic tracking-[0.04em] text-brass"> spaces</span>
-          </span>
-          <span>© {year} {site.name}</span>
-        </div>
-      </footer>
-    </main>
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-ivory"
+      >
+        Skip to content
+      </a>
+      <Nav />
+      <main id="main" className="flex-1">
+        <Hero />
+        <MaterialTicker />
+        <Intro />
+        <Work />
+        <StudioMarquee />
+        <Services />
+        <Process />
+        <Estimator />
+        <Contact />
+      </main>
+      <Footer />
+      <WhatsAppWidget />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+    </>
   );
 }
