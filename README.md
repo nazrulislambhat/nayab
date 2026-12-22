@@ -9,17 +9,18 @@ Website for **Nayab Spaces** (nayabspaces.com): a premium studio for **interiors
 | Framework | Next.js 16 (App Router) + React 19 + TypeScript |
 | Styling | Tailwind CSS 4, with design tokens in `src/app/globals.css` |
 | Motion | [Motion](https://motion.dev) (`motion/react`) |
-| Fonts | Cormorant Garamond (display) + Jost (body) via `next/font/google` |
+| Fonts | Geist via `next/font/google` |
 | Content | Typed data in `src/lib/content.ts` (no CMS for now) |
 | Contact form | Server Action + Zod validation + [Resend](https://resend.com) email |
 | Hosting | Vercel |
 
 ## Design rules
 
-- 1440px design width: 1296px content plus 72px gutters (`.container-site`).
-- **No border radius anywhere.** It's enforced globally in `globals.css`.
-- Colours come from tokens only (`bg-ivory`, `text-ink`, `text-brass-dark`…). Use brass `#C4A46C` on dark backgrounds only, and brass-dark `#74592B` on light ones.
-- Respect `prefers-reduced-motion`.
+- Fluid layout: side gutters are 3vw (min 20px) via `.gutter`; desktop sections use a 12-column grid.
+- Square corners. The only rounded shapes are the small round arrow chips (`.chip-link`) and the 4px menu button.
+- Palette: white page, charcoal (`bg-charcoal`) for the intro, menu and footer, and five muted colours for panels: taupe, rust, mist, sage, peach. Rust is also the accent on white. Use tokens only.
+- Type: one family (Geist) at regular weight; hierarchy comes from size (`.display`, `.title`, `.small`).
+- Respect `prefers-reduced-motion`: every animation has a still fallback and the intro is skipped. The intro also only plays once per browser session.
 
 ## Getting started
 
@@ -37,7 +38,21 @@ The portfolio photos live in `public/images/`:
 
 `hero-living.jpg`, `kitchen.jpg`, `bedroom.jpg`, `dining.jpg`, `bath.jpg`, `foyer.jpg`, `study.jpg`, `lounge.jpg`, `materials.jpg`
 
-The current files are **low-resolution example images**. Replace them with full-size exports (about 2000px on the long edge), keeping the same filenames.
+The current files are **stand-in stock photos** from Unsplash (free under the [Unsplash License](https://unsplash.com/license)), 1800 to 2880px wide. They are not Nayab projects. Replace them with your own full-size exports (about 2000 to 3000px on the long edge), keeping the same filenames. `next/image` serves each visitor a resized copy, so large originals don't slow the page.
+
+| File | Unsplash photo |
+| --- | --- |
+| `hero-living.jpg` | [Ez7fz5mavj0](https://unsplash.com/photos/Ez7fz5mavj0) |
+| `kitchen.jpg` | [97LlspsCg-s](https://unsplash.com/photos/97LlspsCg-s) |
+| `bedroom.jpg` | [safXxEsD-fs](https://unsplash.com/photos/safXxEsD-fs) |
+| `dining.jpg` | [M-W4Y75QJBI](https://unsplash.com/photos/M-W4Y75QJBI) |
+| `bath.jpg` | [_EienJTUSWI](https://unsplash.com/photos/_EienJTUSWI) |
+| `foyer.jpg` | [WT_5bdQ3YGc](https://unsplash.com/photos/WT_5bdQ3YGc) |
+| `study.jpg` | [215SIoyvohA](https://unsplash.com/photos/215SIoyvohA) |
+| `lounge.jpg` | [b-d32WGs6vA](https://unsplash.com/photos/b-d32WGs6vA) |
+| `materials.jpg` | [jRQ-YugzjWE](https://unsplash.com/photos/jRQ-YugzjWE) |
+
+When you swap a photo, update its `alt` text in `src/lib/content.ts` to describe the new picture.
 
 ## Environment
 
@@ -61,18 +76,16 @@ src/
     layout.tsx           # fonts + metadata
     page.tsx             # home page (composes the sections)
   components/            # Nav, Hero, Marquees, Intro, Work, Lightbox, Services,
-                         # Process, Estimator, Contact, Footer, WhatsAppWidget, Reveal
+                         # Process, Contact, Footer, WhatsAppWidget, Reveal
   lib/
-    content.ts           # projects, services, process, estimator options
-    estimate.ts          # estimator types + getEstimateRange() stub
+    content.ts           # projects, services, process
     site.ts              # site config (email, WhatsApp, socials)
 public/images/           # portfolio photography
 ```
 
 ## Roadmap
 
-- [x] Full landing page: hero, material ticker, work grid + lightbox, studio marquee, services, process, estimator preview, contact, footer
+- [x] Full landing page: hero, material ticker, work grid + lightbox, studio marquee, services, process, contact, footer
 - [x] WhatsApp widget
-- [ ] Replace example photos with full-resolution images
-- [ ] Estimation tool with real rates (`src/lib/estimate.ts`)
+- [ ] Replace the stand-in stock photos with Nayab project photos
 - [ ] Project detail pages
