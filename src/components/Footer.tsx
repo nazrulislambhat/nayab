@@ -7,7 +7,6 @@ const nav = [
   { href: "#services", label: "Services" },
   { href: "#work", label: "Projects" },
   { href: "#process", label: "Process" },
-  { href: "#estimate", label: "Estimate" },
   { href: "#contact", label: "Contact" },
 ];
 

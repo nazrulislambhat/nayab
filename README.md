@@ -62,18 +62,16 @@ src/
     layout.tsx           # fonts + metadata
     page.tsx             # home page (composes the sections)
   components/            # Nav, Hero, Marquees, Intro, Work, Lightbox, Services,
-                         # Process, Estimator, Contact, Footer, WhatsAppWidget, Reveal
+                         # Process, Contact, Footer, WhatsAppWidget, Reveal
   lib/
-    content.ts           # projects, services, process, estimator options
-    estimate.ts          # estimator types + getEstimateRange() stub
+    content.ts           # projects, services, process
     site.ts              # site config (email, WhatsApp, socials)
 public/images/           # portfolio photography
 ```
 
 ## Roadmap
 
-- [x] Full landing page: hero, material ticker, work grid + lightbox, studio marquee, services, process, estimator preview, contact, footer
+- [x] Full landing page: hero, material ticker, work grid + lightbox, studio marquee, services, process, contact, footer
 - [x] WhatsApp widget
 - [ ] Replace example photos with full-resolution images
-- [ ] Estimation tool with real rates (`src/lib/estimate.ts`)
 - [ ] Project detail pages

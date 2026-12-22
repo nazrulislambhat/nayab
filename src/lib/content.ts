@@ -170,13 +170,6 @@ export const processSteps = [
   { numeral: "IV", title: "Build & handover", body: "Our site team delivers, styles every shelf and hands you the keys." },
 ] as const;
 
-export const estimatorGroups = {
-  service: ["Interiors", "Design", "Construction"],
-  space: ["Apartment", "Villa", "Office"],
-  size: ["Under 1,500 sq ft", "1,500–3,000 sq ft", "3,000+ sq ft"],
-  finish: ["Premium", "Luxury", "Bespoke"],
-} as const;
-
 export const projectTypes = [
   "Interiors",
   "Design",
