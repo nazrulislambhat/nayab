@@ -9,17 +9,18 @@ Website for **Nayab Spaces** (nayabspaces.com): a premium studio for **interiors
 | Framework | Next.js 16 (App Router) + React 19 + TypeScript |
 | Styling | Tailwind CSS 4, with design tokens in `src/app/globals.css` |
 | Motion | [Motion](https://motion.dev) (`motion/react`) |
-| Fonts | Cormorant Garamond (display) + Jost (body) via `next/font/google` |
+| Fonts | Hanken Grotesk (type) + Cormorant Garamond italic (accent words) via `next/font/google` |
 | Content | Typed data in `src/lib/content.ts` (no CMS for now) |
 | Contact form | Server Action + Zod validation + [Resend](https://resend.com) email |
 | Hosting | Vercel |
 
 ## Design rules
 
-- 1440px design width: 1296px content plus 72px gutters (`.container-site`).
-- **No border radius anywhere.** It's enforced globally in `globals.css`.
-- Colours come from tokens only (`bg-ivory`, `text-ink`, `text-brass-dark`…). Use brass `#C4A46C` on dark backgrounds only, and brass-dark `#74592B` on light ones.
-- Respect `prefers-reduced-motion`.
+- Fluid layout: side gutters are 7.5vw (min 24px) via `.gutter`; desktop sections use a 12-column grid.
+- Corners: images and panels use 8px (`rounded-media`); buttons and chips are pills (`.pill`, `rounded-full`).
+- Type: bold uppercase section labels (`.label-xl`), light statements (`.statement`) with serif italic accent words (`.accent`).
+- Colours come from tokens only (`bg-page`, `text-ink`, `text-brass-dark`…). Use brass `#C4A46C` on dark backgrounds only, and brass-dark `#74592B` on light ones.
+- Respect `prefers-reduced-motion`: every animation has a still fallback, and the welcome screen is skipped.
 
 ## Getting started
 

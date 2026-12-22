@@ -1,14 +1,13 @@
 import { Contact } from "@/components/Contact";
 import { Estimator } from "@/components/Estimator";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { Intro } from "@/components/Intro";
-import { MaterialTicker, StudioMarquee } from "@/components/Marquees";
-import { Nav } from "@/components/Nav";
+import { Preloader } from "@/components/Preloader";
 import { Process } from "@/components/Process";
-import { Services } from "@/components/Services";
+import { Projects } from "@/components/Projects";
+import { ServiceTabs } from "@/components/ServiceTabs";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
-import { Work } from "@/components/Work";
 import { site } from "@/lib/site";
 
 const jsonLd = {
@@ -24,20 +23,18 @@ const jsonLd = {
 export default function Home() {
   return (
     <>
+      <Preloader />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-3 focus:text-ivory"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-white"
       >
         Skip to content
       </a>
-      <Nav />
+      <Header />
       <main id="main" className="flex-1">
         <Hero />
-        <MaterialTicker />
-        <Intro />
-        <Work />
-        <StudioMarquee />
-        <Services />
+        <ServiceTabs />
+        <Projects />
         <Process />
         <Estimator />
         <Contact />

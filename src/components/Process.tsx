@@ -5,30 +5,39 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { processSteps } from "@/lib/content";
 import { Reveal } from "./Reveal";
+import { WordsReveal } from "./WordsReveal";
 
 export function Process() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="process" className="container-site flex scroll-mt-[88px] flex-wrap items-center gap-[72px] py-[150px]">
-      <Reveal className="relative min-w-0 flex-[1_1_420px]">
-        <div className="relative aspect-[4/3] w-full">
-          <Image
-            src="/images/materials.jpg"
-            alt="Material samples: travertine, walnut, brushed brass, linen and olive plaster"
-            fill
-            sizes="(min-width: 1024px) 612px, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <p className="absolute -bottom-7 -left-px bg-olive px-6 py-[18px] font-display text-[22px] italic text-cream-hi">
-          A palette you can hold.
-        </p>
-      </Reveal>
+    <section id="process" aria-labelledby="process-title" className="gutter scroll-mt-[var(--header-h)] border-t border-line py-[clamp(96px,10vw,180px)]">
+      <h2 id="process-title" className="label-xl mb-[clamp(48px,6vw,96px)]">
+        Process
+      </h2>
 
-      <Reveal className="flex min-w-0 flex-[1_1_420px] flex-col gap-8" delay={0.1}>
-        <h2 className="font-display text-[clamp(40px,4.5vw,64px)] font-normal">How we work</h2>
-        <div className="border-b border-line">
+      <div className="grid gap-14 lg:grid-cols-12 lg:gap-3">
+        <div className="flex flex-col gap-12 lg:col-span-6">
+          <WordsReveal
+            segments={[
+              { text: "From the first visit to the keys, in four " },
+              { text: "unhurried", accent: true },
+              { text: " steps." },
+            ]}
+            className="statement max-w-[14ch]"
+          />
+          <Reveal className="relative aspect-[4/3] w-full overflow-hidden rounded-media lg:w-[80%]">
+            <Image
+              src="/images/materials.jpg"
+              alt="Material samples: travertine, walnut, brushed brass, linen and olive plaster"
+              fill
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-cover"
+            />
+          </Reveal>
+        </div>
+
+        <div className="border-b border-line lg:col-span-5 lg:col-start-8 lg:self-end">
           {processSteps.map((s, i) => {
             const isOpen = open === i;
             return (
@@ -39,12 +48,12 @@ export function Process() {
                     aria-expanded={isOpen}
                     aria-controls={`step-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-start gap-7 py-[22px] text-left"
+                    className="flex min-h-11 w-full items-baseline gap-6 py-6 text-left"
                   >
-                    <span className="w-9 flex-none font-display text-[22px] text-brass-dark">{s.numeral}</span>
-                    <span className="flex flex-1 justify-between gap-4 text-[19px] font-normal">
+                    <span className="w-8 flex-none text-[13px] text-muted">{s.numeral}</span>
+                    <span className="flex flex-1 justify-between gap-4 text-[clamp(20px,1.6vw,28px)] font-medium uppercase tracking-[-0.03em]">
                       {s.title}
-                      <span aria-hidden="true" className="text-[22px] leading-none text-brass-dark">
+                      <span aria-hidden="true" className="font-light">
                         {isOpen ? "–" : "+"}
                       </span>
                     </span>
@@ -57,10 +66,10 @@ export function Process() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.45, ease: [0.2, 0.7, 0.2, 1] }}
+                      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-[22px] pl-16 text-[15px] leading-[1.7] text-muted">{s.body}</p>
+                      <p className="pb-6 pl-14 text-[15px] leading-[1.65] text-muted">{s.body}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -68,7 +77,7 @@ export function Process() {
             );
           })}
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

@@ -3,11 +3,13 @@ type WordmarkProps = {
   accentClassName?: string;
 };
 
-export function Wordmark({ className = "", accentClassName = "" }: WordmarkProps) {
+export function Wordmark({ className = "", accentClassName = "text-brass-dark" }: WordmarkProps) {
   return (
-    <span className={`font-display font-medium tracking-[0.18em] ${className}`}>
-      NAYAB
-      <span className={`font-normal italic tracking-[0.04em] ${accentClassName}`}> spaces</span>
+    <span className={`font-sans font-extrabold uppercase tracking-[-0.03em] ${className}`}>
+      Nayab
+      <span className={`ml-1 font-display font-semibold normal-case italic tracking-normal ${accentClassName}`}>
+        spaces
+      </span>
     </span>
   );
 }

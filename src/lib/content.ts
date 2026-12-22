@@ -114,37 +114,53 @@ export const projects: Project[] = [
   },
 ];
 
-export const projectFilters = ["All", "Residential", "Workplace & Hospitality"] as const;
-export type ProjectFilter = (typeof projectFilters)[number];
+/** A run of text; accent runs are set in the serif italic. */
+export type Segment = { text: string; accent?: boolean };
 
 export type Service = {
-  number: string;
+  id: string;
   title: string;
+  statement: Segment[];
   body: string;
-  featured?: boolean;
-  points?: string[];
-  image?: string;
 };
 
 export const services: Service[] = [
   {
-    number: "01",
+    id: "interiors",
     title: "Interiors",
-    featured: true,
-    body: "Complete interiors for homes, workplaces and hospitality — space planning, bespoke joinery, lighting, materials, furniture and styling, delivered turnkey.",
-    points: ["Residential & villas", "Kitchens, wardrobes & joinery", "Offices, lounges & boutiques"],
-    image: "/images/lounge.jpg",
+    statement: [
+      { text: "Every room starts with how you live in it, then each surface and seam is drawn to " },
+      { text: "fit.", accent: true },
+    ],
+    body: "Complete interiors for homes, workplaces and hospitality: space planning, bespoke joinery, lighting, materials, furniture and styling, delivered turnkey.",
   },
   {
-    number: "02",
+    id: "design",
     title: "Design",
-    body: "Architectural and spatial design — concept, layouts, 3D visualisation and detailed working drawings.",
+    statement: [
+      { text: "A brief becomes layouts, 3D views and drawings you can " },
+      { text: "build from.", accent: true },
+    ],
+    body: "Architectural and spatial design: concept, layouts, 3D visualisation and detailed working drawings.",
   },
   {
-    number: "03",
+    id: "construction",
     title: "Construction",
-    body: "Civil work, renovation and build — one accountable site team from foundation to handover.",
+    statement: [
+      { text: "One site team from foundation to " },
+      { text: "handover", accent: true },
+      { text: ", so the finished space matches the " },
+      { text: "drawing.", accent: true },
+    ],
+    body: "Civil work, renovation and build, with one accountable site team from the first day on site to the keys.",
   },
+];
+
+export const projectsStatement: Segment[] = [
+  { text: "Homes, workplaces and hospitality, " },
+  { text: "drawn and built", accent: true },
+  { text: " by one " },
+  { text: "studio.", accent: true },
 ];
 
 export const processSteps = [
@@ -152,17 +168,6 @@ export const processSteps = [
   { numeral: "II", title: "Concept & materials", body: "Layouts, 3D views and a physical material palette you can hold." },
   { numeral: "III", title: "Detail & estimate", body: "Working drawings and a transparent, itemised budget — no surprises later." },
   { numeral: "IV", title: "Build & handover", body: "Our site team delivers, styles every shelf and hands you the keys." },
-] as const;
-
-export const materials = [
-  "Travertine",
-  "Fluted walnut",
-  "Brushed brass",
-  "Belgian linen",
-  "Lime plaster",
-  "Smoked oak",
-  "Hand-thrown ceramic",
-  "Bouclé",
 ] as const;
 
 export const estimatorGroups = {

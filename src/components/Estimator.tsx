@@ -20,24 +20,26 @@ export function Estimator() {
   const keys = Object.keys(estimatorGroups) as (keyof EstimateSelection)[];
 
   return (
-    <section id="estimate" className="scroll-mt-[88px] bg-olive py-[120px] text-ivory">
-      <div className="container-site flex flex-wrap justify-between gap-16">
-        <Reveal className="flex max-w-[540px] flex-[1_1_380px] flex-col gap-5">
-          <p className="eyebrow text-champagne">Estimator · coming soon</p>
-          <h2 className="font-display text-[clamp(36px,4vw,58px)] font-normal leading-[1.08]">
-            Estimate your project in <span className="italic text-champagne">two minutes.</span>
+    <section id="estimate" aria-labelledby="estimate-title" className="scroll-mt-[var(--header-h)] bg-ink py-[clamp(96px,10vw,180px)] text-white">
+      <div className="gutter grid gap-16 lg:grid-cols-12 lg:gap-3">
+        <Reveal className="flex flex-col gap-8 lg:col-span-5">
+          <h2 id="estimate-title" className="label-xl">
+            Estimate
           </h2>
-          <p className="text-base leading-[1.7] text-olive-text">
-            Choose your space, size and finish to see an indicative budget range before we meet. Try the
-            preview.
+          <p className="statement max-w-[12ch]">
+            Your budget in <span className="accent !text-brass">two minutes.</span>
+          </p>
+          <p className="max-w-[400px] text-[15px] leading-[1.65] text-soft">
+            Choose your space, size and finish to see an indicative budget range before we meet. The estimator is
+            a preview: real rates are coming soon.
           </p>
         </Reveal>
 
-        <Reveal className="flex min-w-0 flex-[1_1_480px] flex-col gap-[26px]" delay={0.1}>
+        <Reveal className="flex min-w-0 flex-col gap-7 lg:col-span-6 lg:col-start-7" delay={0.1}>
           {keys.map((key) => (
             <div key={key} role="group" aria-label={groupLabels[key]} className="flex flex-col gap-3">
-              <span className="text-xs uppercase tracking-[0.2em] text-[#cfc7b4]">{groupLabels[key]}</span>
-              <div className="grid grid-cols-3 gap-2.5">
+              <span className="text-[11px] uppercase tracking-[0.06em] text-soft">{groupLabels[key]}</span>
+              <div className="flex flex-wrap gap-2">
                 {estimatorGroups[key].map((option) => {
                   const on = selection[key] === option;
                   return (
@@ -46,8 +48,8 @@ export function Estimator() {
                       type="button"
                       aria-pressed={on}
                       onClick={() => setSelection((s) => ({ ...s, [key]: option }))}
-                      className={`min-h-12 border px-2.5 py-3.5 text-sm transition-colors duration-300 ${
-                        on ? "border-brass bg-brass text-ink" : "border-pill-line text-[#e7e1d3] hover:border-brass"
+                      className={`min-h-11 rounded-full border px-5 text-sm transition-colors duration-300 ${
+                        on ? "border-white bg-white text-ink" : "border-line-dark text-white hover:border-soft"
                       }`}
                     >
                       {option}
@@ -58,17 +60,17 @@ export function Estimator() {
             </div>
           ))}
 
-          <div className="flex flex-wrap items-center justify-between gap-5 bg-ivory px-7 py-6 text-ink">
-            <div className="flex flex-col gap-1.5">
-              <span className="text-xs uppercase tracking-[0.18em] text-muted" aria-live="polite">
-                {keys.map((k) => selection[k]).join(" · ")}
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-5 rounded-media bg-ink-2 px-7 py-6">
+            <div className="flex flex-col gap-2">
+              <span className="text-[11px] uppercase tracking-[0.06em] text-soft" aria-live="polite">
+                {keys.map((k) => selection[k]).join(", ")}
               </span>
-              <span className="font-display text-[34px]">
-                {range ? `${inr.format(range.min)} — ${inr.format(range.max)}` : "₹ [MIN] — ₹ [MAX]"}
+              <span className="text-[clamp(26px,2.4vw,36px)] font-light tracking-[-0.03em]">
+                {range ? `${inr.format(range.min)} to ${inr.format(range.max)}` : "₹ [MIN] to ₹ [MAX]"}
               </span>
             </div>
-            <a href="#contact" className="link-underline text-xs text-ink">
-              Get exact quote
+            <a href="#contact" className="pill !bg-white !text-ink hover:!bg-brass">
+              Get an exact quote
             </a>
           </div>
         </Reveal>
