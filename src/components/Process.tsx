@@ -29,7 +29,7 @@ export function Process() {
           <Reveal className="relative aspect-[4/3] w-full overflow-hidden rounded-media lg:w-[80%]">
             <Image
               src="/images/materials.jpg"
-              alt="Material samples: travertine, walnut, brushed brass, linen and olive plaster"
+              alt="Material samples: marbled stone, dark tiles, a woven rug swatch and round stone discs"
               fill
               sizes="(min-width: 1024px) 40vw, 100vw"
               className="object-cover"

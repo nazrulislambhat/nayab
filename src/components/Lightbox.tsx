@@ -84,7 +84,7 @@ export function Lightbox({ index, onClose, onPrev, onNext }: LightboxProps) {
                 src={project.image}
                 alt={project.alt}
                 fill
-                sizes="460px"
+                sizes="(min-width: 768px) 460px, 100vw"
                 style={{ objectPosition: project.focus ?? "50% 50%" }}
                 className="object-cover"
               />

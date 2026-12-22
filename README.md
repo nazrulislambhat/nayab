@@ -38,7 +38,21 @@ The portfolio photos live in `public/images/`:
 
 `hero-living.jpg`, `kitchen.jpg`, `bedroom.jpg`, `dining.jpg`, `bath.jpg`, `foyer.jpg`, `study.jpg`, `lounge.jpg`, `materials.jpg`
 
-The current files are **low-resolution example images**. Replace them with full-size exports (about 2000px on the long edge), keeping the same filenames.
+The current files are **stand-in stock photos** from Unsplash (free under the [Unsplash License](https://unsplash.com/license)), 1800 to 2880px wide. They are not Nayab projects. Replace them with your own full-size exports (about 2000 to 3000px on the long edge), keeping the same filenames. `next/image` serves each visitor a resized copy, so large originals don't slow the page.
+
+| File | Unsplash photo |
+| --- | --- |
+| `hero-living.jpg` | [Ez7fz5mavj0](https://unsplash.com/photos/Ez7fz5mavj0) |
+| `kitchen.jpg` | [97LlspsCg-s](https://unsplash.com/photos/97LlspsCg-s) |
+| `bedroom.jpg` | [safXxEsD-fs](https://unsplash.com/photos/safXxEsD-fs) |
+| `dining.jpg` | [M-W4Y75QJBI](https://unsplash.com/photos/M-W4Y75QJBI) |
+| `bath.jpg` | [_EienJTUSWI](https://unsplash.com/photos/_EienJTUSWI) |
+| `foyer.jpg` | [WT_5bdQ3YGc](https://unsplash.com/photos/WT_5bdQ3YGc) |
+| `study.jpg` | [215SIoyvohA](https://unsplash.com/photos/215SIoyvohA) |
+| `lounge.jpg` | [b-d32WGs6vA](https://unsplash.com/photos/b-d32WGs6vA) |
+| `materials.jpg` | [jRQ-YugzjWE](https://unsplash.com/photos/jRQ-YugzjWE) |
+
+When you swap a photo, update its `alt` text in `src/lib/content.ts` to describe the new picture.
 
 ## Environment
 
@@ -73,5 +87,5 @@ public/images/           # portfolio photography
 
 - [x] Full landing page: hero, material ticker, work grid + lightbox, studio marquee, services, process, contact, footer
 - [x] WhatsApp widget
-- [ ] Replace example photos with full-resolution images
+- [ ] Replace the stand-in stock photos with Nayab project photos
 - [ ] Project detail pages
