@@ -114,37 +114,73 @@ export const projects: Project[] = [
   },
 ];
 
+/** A run of text; accent runs are set in the serif italic. */
 export const projectFilters = ["All", "Residential", "Workplace & Hospitality"] as const;
 export type ProjectFilter = (typeof projectFilters)[number];
 
+export type Segment = { text: string; accent?: boolean };
+
 export type Service = {
-  number: string;
+  id: string;
   title: string;
+  /** Two short lines shown in the service panel. */
+  tagline: [string, string];
+  statement: Segment[];
   body: string;
-  featured?: boolean;
-  points?: string[];
-  image?: string;
+  points: string[];
+  image: string;
+  thumb: string;
 };
 
 export const services: Service[] = [
   {
-    number: "01",
+    id: "interiors",
     title: "Interiors",
-    featured: true,
-    body: "Complete interiors for homes, workplaces and hospitality — space planning, bespoke joinery, lighting, materials, furniture and styling, delivered turnkey.",
-    points: ["Residential & villas", "Kitchens, wardrobes & joinery", "Offices, lounges & boutiques"],
+    tagline: ["Rooms made", "for everyday life"],
+    statement: [
+      { text: "Every room starts with how you live in it, then each surface and seam is drawn to " },
+      { text: "fit.", accent: true },
+    ],
+    body: "Complete interiors for homes, workplaces and hospitality: space planning, bespoke joinery, lighting, materials, furniture and styling, delivered turnkey.",
+    points: ["Residences & villas", "Kitchens & joinery", "Offices & lounges", "Lighting & styling"],
     image: "/images/lounge.jpg",
+    thumb: "/images/kitchen.jpg",
   },
   {
-    number: "02",
+    id: "design",
     title: "Design",
-    body: "Architectural and spatial design — concept, layouts, 3D visualisation and detailed working drawings.",
+    tagline: ["Drawings you", "can build from"],
+    statement: [
+      { text: "A brief becomes layouts, 3D views and drawings you can " },
+      { text: "build from.", accent: true },
+    ],
+    body: "Architectural and spatial design: concept, layouts, 3D visualisation and detailed working drawings.",
+    points: ["Concept & layouts", "3D visualisation", "Working drawings", "Material palettes"],
+    image: "/images/study.jpg",
+    thumb: "/images/materials.jpg",
   },
   {
-    number: "03",
+    id: "construction",
     title: "Construction",
-    body: "Civil work, renovation and build — one accountable site team from foundation to handover.",
+    tagline: ["One site team,", "foundation to keys"],
+    statement: [
+      { text: "One site team from foundation to " },
+      { text: "handover", accent: true },
+      { text: ", so the finished space matches the " },
+      { text: "drawing.", accent: true },
+    ],
+    body: "Civil work, renovation and build, with one accountable site team from the first day on site to the keys.",
+    points: ["Civil work", "Renovation", "Site management", "Handover"],
+    image: "/images/foyer.jpg",
+    thumb: "/images/bath.jpg",
   },
+];
+
+export const projectsStatement: Segment[] = [
+  { text: "Homes, workplaces and hospitality, " },
+  { text: "drawn and built", accent: true },
+  { text: " by one " },
+  { text: "studio.", accent: true },
 ];
 
 export const processSteps = [
@@ -153,24 +189,6 @@ export const processSteps = [
   { numeral: "III", title: "Detail & estimate", body: "Working drawings and a transparent, itemised budget — no surprises later." },
   { numeral: "IV", title: "Build & handover", body: "Our site team delivers, styles every shelf and hands you the keys." },
 ] as const;
-
-export const materials = [
-  "Travertine",
-  "Fluted walnut",
-  "Brushed brass",
-  "Belgian linen",
-  "Lime plaster",
-  "Smoked oak",
-  "Hand-thrown ceramic",
-  "Bouclé",
-] as const;
-
-export const estimatorGroups = {
-  service: ["Interiors", "Design", "Construction"],
-  space: ["Apartment", "Villa", "Office"],
-  size: ["Under 1,500 sq ft", "1,500–3,000 sq ft", "3,000+ sq ft"],
-  finish: ["Premium", "Luxury", "Bespoke"],
-} as const;
 
 export const projectTypes = [
   "Interiors",

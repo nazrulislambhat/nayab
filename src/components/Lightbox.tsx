@@ -68,11 +68,11 @@ export function Lightbox({ index, onClose, onPrev, onNext }: LightboxProps) {
             aria-label="Close project"
             tabIndex={-1}
             onClick={onClose}
-            className="absolute inset-0 cursor-pointer bg-[rgba(21,17,13,0.9)]"
+            className="absolute inset-0 cursor-pointer bg-charcoal/90"
           />
           <motion.div
             ref={panelRef}
-            className="relative flex max-h-[90vh] w-full max-w-[980px] flex-wrap overflow-auto bg-ivory"
+            className="relative flex max-h-[90vh] w-full max-w-[1040px] flex-wrap overflow-auto bg-page"
             initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
@@ -90,19 +90,19 @@ export function Lightbox({ index, onClose, onPrev, onNext }: LightboxProps) {
               />
             </div>
             <div className="flex flex-[1_1_320px] flex-col gap-[18px] px-11 py-12">
-              <p className="text-xs uppercase tracking-[0.2em] text-brass-dark">
-                {project.category} · {project.city}
+              <p className="small text-muted">
+                {project.category}, {project.city}
               </p>
-              <h3 id="lightbox-title" className="font-display text-[44px] font-normal leading-[1.05]">
+              <h3 id="lightbox-title" className="title">
                 {project.title}
               </h3>
-              <p className="text-[15px] text-muted">{project.meta}</p>
-              <p className="text-base leading-[1.75]">{project.story}</p>
+              <p className="small text-muted">{project.meta}</p>
+              <p className="text-[17px] leading-[1.55]">{project.story}</p>
               <div className="mt-auto flex gap-3 pt-6">
-                <button type="button" onClick={onPrev} className="min-h-11 border border-line px-5 py-3 text-xs uppercase tracking-[0.16em] text-muted transition-colors hover:border-ink hover:text-ink">
+                <button type="button" onClick={onPrev} className="min-h-11 border border-line px-5 text-[14px] transition-colors hover:border-ink">
                   ← Prev
                 </button>
-                <button type="button" onClick={onNext} className="min-h-11 border border-line px-5 py-3 text-xs uppercase tracking-[0.16em] text-muted transition-colors hover:border-ink hover:text-ink">
+                <button type="button" onClick={onNext} className="min-h-11 border border-line px-5 text-[14px] transition-colors hover:border-ink">
                   Next →
                 </button>
               </div>
@@ -112,7 +112,7 @@ export function Lightbox({ index, onClose, onPrev, onNext }: LightboxProps) {
               type="button"
               aria-label="Close"
               onClick={onClose}
-              className="absolute right-3.5 top-3.5 flex h-11 w-11 items-center justify-center bg-ink text-ivory"
+              className="absolute right-3.5 top-3.5 flex h-11 w-11 items-center justify-center bg-charcoal text-white"
             >
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <path d="M5 5l14 14M19 5L5 19" />

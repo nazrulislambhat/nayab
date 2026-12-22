@@ -26,21 +26,21 @@ export function WhatsAppWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
-            className="w-[300px] origin-bottom-right overflow-hidden bg-ivory shadow-[0_24px_60px_rgba(21,17,13,0.28)]"
+            className="w-[300px] origin-bottom-right overflow-hidden bg-page shadow-[0_24px_60px_rgba(0,0,0,0.22)]"
           >
-            <div className="flex flex-col gap-1 bg-ink px-[22px] py-5 text-ivory">
-              <Wordmark className="text-[22px] !tracking-[0.14em]" accentClassName="!tracking-[0.02em] text-brass" />
-              <span className="text-[13px] text-soft">Design studio · WhatsApp</span>
+            <div className="flex flex-col gap-1 bg-charcoal px-[22px] py-5 text-white">
+              <Wordmark className="text-[15px]" />
+              <span className="text-[13px] text-soft">Design studio on WhatsApp</span>
             </div>
             <div className="flex flex-col gap-4 p-[22px]">
-              <p className="bg-white px-4 py-3.5 text-[15px] leading-[1.6] text-ink">
+              <p className="bg-mist px-4 py-3.5 text-[15px] leading-[1.5] text-ink">
                 Hello! Share a few details about your space and we’ll get back to you.
               </p>
               <a
                 href={whatsappHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-whatsapp p-3.5 text-center text-sm font-medium tracking-[0.04em] text-whatsapp-ink transition-opacity hover:opacity-90"
+                className="bg-whatsapp p-3.5 text-center text-sm font-medium text-whatsapp-ink transition-opacity hover:opacity-90"
               >
                 Start chat on WhatsApp
               </a>
@@ -55,9 +55,9 @@ export function WhatsAppWidget() {
         aria-expanded={open}
         aria-controls="wa-panel"
         aria-label={open ? "Close WhatsApp chat" : "Chat with Nayab Spaces on WhatsApp"}
-        className="flex items-center gap-3 bg-ink py-2.5 pl-2.5 pr-[22px] text-sm text-ivory shadow-[0_12px_32px_rgba(21,17,13,0.28)] max-sm:pr-2.5"
+        className="flex items-center gap-3 rounded-[4px] bg-charcoal py-1.5 pl-1.5 pr-[18px] text-[13px] text-white shadow-[0_12px_32px_rgba(0,0,0,0.22)] max-sm:pr-1.5"
       >
-        <span className="anim-ring flex h-[42px] w-[42px] items-center justify-center bg-whatsapp">
+        <span className="flex h-[38px] w-[38px] items-center justify-center rounded-[3px] bg-whatsapp">
           <WhatsAppGlyph />
         </span>
         <span className="max-sm:hidden">{open ? "Close" : "Chat with us"}</span>

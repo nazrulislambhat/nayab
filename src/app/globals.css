@@ -1,65 +1,64 @@
 @import "tailwindcss";
 
-/* Nayab Spaces design tokens — quiet luxury, square corners, warm naturals. */
+/*
+ * Nayab Spaces design tokens.
+ * White pages and charcoal frames, with five muted architectural colours for the
+ * service panels and feature blocks. Square corners throughout; only the small
+ * round arrow chips are circles.
+ */
 :root {
-  --ivory: #f3eee4; /* page background */
-  --paper: #eae3d6; /* alternate light surface */
-  --ink: #15110d; /* primary text, dark sections, buttons */
-  --espresso-2: #1f1a15; /* hover on dark cards */
-  --olive: #2c3628; /* estimator section, accent blocks */
-  --brass: #c4a46c; /* accent on DARK backgrounds only */
-  --brass-dark: #74592b; /* accent text on LIGHT backgrounds */
-  --champagne: #e2cfa6; /* eyebrows on dark / olive / hero */
-  --cream-hi: #e8d7b4; /* italic headline accent on hero */
-  --muted: #5a5348; /* secondary text on light */
-  --soft: #bfb6a6; /* secondary text on dark */
-  --line: #d6ccbb; /* 1px rules on light */
-  --line-dark: #3d362e; /* 1px rules on dark */
-  --input-line: #a79e8e; /* input underline */
-  --pill-line: #6f7a67; /* estimator pill border on olive */
-  --olive-text: #d9d3c3; /* body text on olive */
+  --page: #ffffff;
+  --ink: #111111; /* primary text */
+  --charcoal: #262626; /* intro, menu, footer */
+  --charcoal-2: #403937; /* footer lower band */
+  --muted: #6b6b6b; /* secondary text on light */
+  --faint: #c4c4c4; /* statement text before it fills in */
+  --soft: #a9a9a9; /* secondary text on dark */
+  --line: #e2e2e2;
+  --line-dark: #4a4442;
+  --chip: #e4e4e4; /* round arrow chip */
+
+  --taupe: #625653;
+  --rust: #925434; /* also the accent on white */
+  --mist: #c9d3df;
+  --sage: #707569;
+  --peach: #e3c1aa;
+
+  --error: #a33a24;
   --whatsapp: #25d366;
   --whatsapp-ink: #0b2a16;
 
-  --ease-luxe: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --header-h: 72px;
+  --intro-delay: 1.9s; /* hero animations wait for the intro */
+}
+.intro-seen {
+  --intro-delay: 0s;
 }
 
 @theme inline {
-  --color-ivory: var(--ivory);
-  --color-paper: var(--paper);
+  --color-page: var(--page);
   --color-ink: var(--ink);
-  --color-espresso-2: var(--espresso-2);
-  --color-olive: var(--olive);
-  --color-brass: var(--brass);
-  --color-brass-dark: var(--brass-dark);
-  --color-champagne: var(--champagne);
-  --color-cream-hi: var(--cream-hi);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-2: var(--charcoal-2);
   --color-muted: var(--muted);
+  --color-faint: var(--faint);
   --color-soft: var(--soft);
   --color-line: var(--line);
   --color-line-dark: var(--line-dark);
-  --color-input-line: var(--input-line);
-  --color-pill-line: var(--pill-line);
-  --color-olive-text: var(--olive-text);
+  --color-chip: var(--chip);
+  --color-taupe: var(--taupe);
+  --color-rust: var(--rust);
+  --color-mist: var(--mist);
+  --color-sage: var(--sage);
+  --color-peach: var(--peach);
+  --color-error: var(--error);
   --color-whatsapp: var(--whatsapp);
   --color-whatsapp-ink: var(--whatsapp-ink);
 
-  --font-display: var(--font-cormorant), Georgia, serif;
-  --font-sans: var(--font-jost), Arial, sans-serif;
+  --font-sans: var(--font-geist), Helvetica, Arial, sans-serif;
 
-  --ease-luxe: var(--ease-luxe);
-
-  /* No rounded corners anywhere in this brand. */
-  --radius-*: initial;
-
-  /* 1440px design width: 1296px content + 72px gutters. */
-  --container-site: 1440px;
-}
-
-*,
-*::before,
-*::after {
-  border-radius: 0 !important;
+  --ease-out: var(--ease-out);
 }
 
 html {
@@ -67,114 +66,143 @@ html {
 }
 
 body {
-  background: var(--ivory);
+  background: var(--page);
   color: var(--ink);
-  font-family: var(--font-jost), Arial, sans-serif;
-  font-weight: 300;
+  font-family: var(--font-geist), Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
+/* Everything clickable shows the hand cursor (Tailwind 4 resets buttons to the default arrow). */
+a[href],
+button,
+[role="button"],
+[role="tab"],
+select,
+summary,
+label:has(> input[type="checkbox"]),
+label:has(> input[type="radio"]) {
+  cursor: pointer;
+}
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 :focus-visible {
-  outline: 2px solid var(--brass);
+  outline: 2px solid var(--rust);
   outline-offset: 3px;
+}
+
+@layer components {
+  .gutter {
+    padding-inline: max(20px, 3vw);
+  }
+
+  .display {
+    font-size: clamp(40px, 4.4vw, 84px);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+  }
+  .title {
+    font-size: clamp(30px, 2.6vw, 50px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .small {
+    font-size: 13px;
+    line-height: 1.35;
+  }
+
+  /* Text link followed by a small round arrow chip. */
+  .chip-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .chip-link .chip {
+    display: inline-flex;
+    width: 26px;
+    height: 26px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--ink);
+    transition: transform 0.4s var(--ease-out), background-color 0.3s;
+  }
+  .chip-link:hover .chip {
+    transform: translateX(4px);
+    background: var(--ink);
+    color: var(--page);
+  }
+}
+
+/* Intro: the process words blur in one after another, then the panel lifts away. */
+@keyframes intro-word {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(10px);
+  }
+}
+@keyframes intro-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+@keyframes hero-in {
+  from {
+    transform: scale(1.12);
+  }
+}
+@keyframes rise-blur {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(18px);
+  }
+}
+
+.intro {
+  clip-path: inset(0 0 0 0);
+  animation: intro-out 0.9s var(--ease-out) 1.9s forwards;
+}
+.intro-word {
+  animation: intro-word 0.6s var(--ease-out) both;
+}
+.anim-hero-in {
+  animation: hero-in 2.2s var(--ease-out) var(--intro-delay) both;
+}
+/* Set --d on the element for its own stagger. */
+.anim-rise-blur {
+  animation: rise-blur 1s var(--ease-out) calc(var(--intro-delay) + var(--d, 0s)) both;
+}
+
+/* Returning visitors in the same session skip the intro. */
+.intro-seen .intro {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  .intro {
+    display: none;
+  }
+  .intro-word,
+  .anim-hero-in,
+  .anim-rise-blur {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-/* Signature motion. Every element's final look is its normal style; keyframes only describe the start. */
-@keyframes kenburns {
-  from {
-    transform: scale(1.14);
-  }
-}
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(32px);
-  }
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@keyframes ring {
-  from {
-    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
-  }
-  to {
-    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
-  }
-}
-
-.anim-kenburns {
-  animation: kenburns 14s cubic-bezier(0.2, 0.6, 0.2, 1) both;
-}
-.anim-rise {
-  animation: rise 1.2s var(--ease-luxe) both;
-}
-.anim-marquee {
-  animation: marquee var(--marquee-duration, 40s) linear infinite;
-}
-.anim-marquee-pausable:hover {
-  animation-play-state: paused;
-}
-.anim-ring {
-  animation: ring 2.6s ease-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .anim-kenburns,
-  .anim-rise,
-  .anim-marquee,
-  .anim-ring {
-    animation: none !important;
-  }
-}
-
-@layer components {
-  .link-underline {
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 6px;
-    font-size: 13px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    transition: letter-spacing 0.4s var(--ease-luxe);
-  }
-  .link-underline:hover {
-    letter-spacing: 0.24em;
-  }
-  .container-site {
-    width: 100%;
-    max-width: var(--container-site);
-    margin-inline: auto;
-    padding-inline: 72px;
-  }
-  @media (max-width: 1023px) {
-    .container-site {
-      padding-inline: 32px;
-    }
-  }
-  @media (max-width: 639px) {
-    .container-site {
-      padding-inline: 20px;
-    }
-  }
-  .eyebrow {
-    font-size: 13px;
-    font-weight: 400;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
   }
 }
