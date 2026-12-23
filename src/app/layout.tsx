@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -10,20 +10,59 @@ const geist = Geist({
   display: "swap",
 });
 
+const title = `${site.name}: ${site.tagline}`;
+
+// Icons, the share image and the manifest come from files in this folder
+// (favicon.ico, icon.svg, apple-icon.png, opengraph-image.jpg, manifest.ts), so they are not repeated here.
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name}: Interiors, Design & Construction`,
+    default: title,
     template: `%s | ${site.name}`,
   },
   description: site.description,
-  openGraph: {
-    title: `${site.name}: Interiors, Design & Construction`,
-    description: site.description,
-    url: site.url,
-    siteName: site.name,
-    type: "website",
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
+  category: "Interior design",
+  alternates: {
+    canonical: "/",
   },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: site.name,
+    title,
+    description: site.description,
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: site.description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  formatDetection: {
+    telephone: false,
+    email: false,
+    address: false,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#262626",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
