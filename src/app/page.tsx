@@ -8,17 +8,8 @@ import { Process } from "@/components/Process";
 import { ServiceStack } from "@/components/ServiceStack";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 import { Work } from "@/components/Work";
-import { site } from "@/lib/site";
+import { homeStructuredData } from "@/lib/structured-data";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
-  name: site.name,
-  url: site.url,
-  email: site.email,
-  description: site.description,
-  knowsAbout: ["Interior design", "Architectural design", "Construction", "Bespoke joinery"],
-};
 
 export default function Home() {
   return (
@@ -43,7 +34,7 @@ export default function Home() {
       <WhatsAppWidget />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeStructuredData()).replace(/</g, "\\u003c") }}
       />
     </>
   );

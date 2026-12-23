@@ -54,6 +54,22 @@ The current files are **stand-in stock photos** from Unsplash (free under the [U
 
 When you swap a photo, update its `alt` text in `src/lib/content.ts` to describe the new picture.
 
+## Logo, icons and SEO
+
+The logo is a square tile with the N cut out of it, next to the NAYAB SPACES wordmark. In the site it is drawn in code (`LogoMark` and `Wordmark` in `src/components/Wordmark.tsx`), so it takes the colour of the text around it.
+
+| File | Use |
+| --- | --- |
+| `public/brand/logo.png`, `logo-white.png` | Full logo for documents, email signatures and social profiles |
+| `public/brand/logo-mark.svg` | The tile on its own, as a vector |
+| `src/app/favicon.ico`, `icon.svg` | Browser tab icon (the SVG turns white in dark mode) |
+| `src/app/apple-icon.png`, `public/brand/icon-192.png`, `icon-512.png` | Home-screen icons for iPhone and Android |
+| `src/app/opengraph-image.jpg` | 1200×630 preview shown when the site is shared on WhatsApp, LinkedIn, X and others |
+
+Page titles, the description and social tags are in `src/app/layout.tsx`. The wording comes from `site.tagline` and `site.description` in `src/lib/site.ts`. The site also serves `/sitemap.xml` (with every photo), `/robots.txt`, a web app manifest and a 404 page.
+
+The structured data in `src/lib/structured-data.ts` describes the studio for Google. It skips any value in `src/lib/site.ts` that is still a placeholder, so fill in the city, studio address and social profile links there and they will be added automatically. Set `NEXT_PUBLIC_SITE_URL` to the real domain in production, because canonical links, the sitemap and share images are built from it.
+
 ## Environment
 
 | Variable | Purpose |
