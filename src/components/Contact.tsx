@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useActionState, useState } from "react";
 import { sendEnquiry, type EnquiryState } from "@/app/actions/contact";
 import { projectTypes } from "@/lib/content";
-import { site, whatsappHref } from "@/lib/site";
+import { site, studioAddressLine, whatsappHref } from "@/lib/site";
 import { Reveal } from "./Reveal";
 
 const initial: EnquiryState = { status: "idle" };
@@ -56,7 +56,7 @@ export function Contact() {
             </a>
           </dd>
           <dt className="text-muted">Studio</dt>
-          <dd>{site.studioAddress}</dd>
+          <dd>{studioAddressLine}</dd>
         </dl>
       </Reveal>
 

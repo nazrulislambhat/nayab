@@ -72,7 +72,9 @@ export async function Footer() {
           <div className="small flex flex-col gap-1.5 md:col-span-3">
             <p className="mb-2 text-[15px]">Studio</p>
             <p>{site.studioAddress}</p>
-            <p>{site.city}</p>
+            <p>
+              {site.city}, {site.region}
+            </p>
             <a href={`mailto:${site.email}`} className="mt-1 self-start border-b border-white">
               E-mail
             </a>

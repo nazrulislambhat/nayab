@@ -28,7 +28,13 @@ export function homeStructuredData() {
   if (sameAs.length) business.sameAs = sameAs;
   if (!isPlaceholder(site.city)) business.areaServed = site.city;
   if (!isPlaceholder(site.studioAddress)) {
-    business.address = { "@type": "PostalAddress", streetAddress: site.studioAddress, addressLocality: site.city };
+    business.address = {
+      "@type": "PostalAddress",
+      streetAddress: site.studioAddress,
+      addressLocality: site.city,
+      addressRegion: site.region,
+      addressCountry: site.country,
+    };
   }
 
   return {
