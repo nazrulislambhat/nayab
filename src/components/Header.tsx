@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/content";
-import { site } from "@/lib/site";
+import { site, studioAddressLine } from "@/lib/site";
 import { Wordmark } from "./Wordmark";
 
 const links = [
@@ -161,7 +161,7 @@ export function Header() {
               <a href={`mailto:${site.email}`} className="hover:text-white">
                 {site.email}
               </a>
-              <span>{site.studioAddress}</span>
+              <span>{studioAddressLine}</span>
             </div>
           </motion.div>
         )}

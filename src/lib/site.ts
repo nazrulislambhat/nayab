@@ -6,16 +6,21 @@ export const site = {
   /** Search and share description: aim for 120 to 160 characters. */
   description:
     "Nayab Spaces designs and builds interiors for homes and workplaces: space planning, 3D design, bespoke joinery and construction, from first sketch to handover.",
-  email: "hello@nayabspaces.com",
+  email: "studio@nayabspaces.com",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
   whatsappMessage: "Hi Nayab Spaces, I'd like to discuss a project.",
-  city: "[CITY]",
-  studioAddress: "[STUDIO ADDRESS]",
+  studioAddress: "Electronic City",
+  city: "Bengaluru",
+  region: "Karnataka",
+  country: "IN",
   social: {
     instagram: "https://instagram.com/",
     pinterest: "https://pinterest.com/",
   },
 } as const;
+
+/** "Electronic City, Bengaluru, Karnataka": for places that show the address on one line. */
+export const studioAddressLine = `${site.studioAddress}, ${site.city}, ${site.region}`;
 
 /** True while a value is still a "[PLACEHOLDER]" or a bare social homepage, so it can be left out of metadata. */
 export function isPlaceholder(value: string): boolean {
