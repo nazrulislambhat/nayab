@@ -207,29 +207,33 @@ export function mountBuildAnimation(svg: SVGSVGElement, uid: string) {
   el("path", { d: "M-6 -16H6V-78H-6Z", fill: IV, "fill-opacity": 0.92 }, penBody);
   el("path", { d: "M-6 -66H6V-72H-6Z", fill: GOLD }, penBody);
   const penSteps: { e: SVGPathElement; a: number; d: number }[] = [];
-  let pt = 0.25;
-  for (const [e, d] of [[ground, 0.45], ...sketch.map((x) => [x, 0.3] as const)] as const) {
+  // The design act is drawn at an unhurried pace: ground, outline, roof, floor line, stair and dimension.
+  const sketchDur = [1.0, 0.55, 0.65, 0.5, 0.5];
+  let pt = 0.3;
+  for (const [e, d] of [[ground, 0.8], ...sketch.map((x, i) => [x, sketchDur[i]] as const)] as const) {
     penSteps.push({ e, a: pt, d });
-    pt += d + 0.08;
+    pt += d + 0.15;
   }
+  /** Construction and interiors start this much later than in the original 13-second cut. */
+  const SHIFT = 2.7;
   const point = (e: SVGPathElement, v: number) => e.getPointAtLength((lengths.get(e) ?? 0) * clamp(v));
 
   const W1 = worker(), W2 = worker(), W3 = worker();
   const sparkG = el("g", {}, OV);
   const sparks = Array.from({ length: 7 }, () => el("path", { stroke: "#F5D38A" }, sparkG));
 
-  const DUR = 13.2;
+  const DUR = 13.2 + SHIFT;
 
   function renderAt(T: number) {
     // Captions: the current act is bright; at the end all three are.
-    const act = T < 2.6 ? 0 : T < 8.8 ? 1 : T < 11.2 ? 2 : 3;
+    const act = T < 2.6 + SHIFT ? 0 : T < 8.8 + SHIFT ? 1 : T < 11.2 + SHIFT ? 2 : 3;
     caps.forEach((c, i) => c.setAttribute("fill-opacity", String(act === 3 ? 0.85 : i === act ? 1 : 0.22)));
     capText.setAttribute("opacity", String(clamp(T / 0.5)));
 
     // ---- Act 1: design ----
     for (const x of penSteps) draw(x.e, (T - x.a) / x.d);
-    typeText(skText, "9 600", (T - 2.0) / 0.4);
-    const skFade = (T < 4 ? 1 : lerp(1, 0.35, clamp((T - 4) / 2))) * (1 - clamp((T - 9.5) / 1));
+    typeText(skText, "9 600", (T - 4.3) / 0.5);
+    const skFade = (T < 4 + SHIFT ? 1 : lerp(1, 0.35, clamp((T - 4 - SHIFT) / 2))) * (1 - clamp((T - 9.5 - SHIFT) / 1));
     SK.setAttribute("opacity", String(skFade));
     skText.setAttribute("opacity", String(skFade));
     const first = penSteps[0], last = penSteps[penSteps.length - 1];
@@ -256,27 +260,28 @@ export function mountBuildAnimation(svg: SVGSVGElement, uid: string) {
     tsq.setAttribute("transform", `translate(0 ${pos.y})`);
     tsq.setAttribute("opacity", String(1 - penOut));
 
-    // ---- Act 2: construction ----
-    hatch.forEach((h) => draw(h, (T - 2.5) / 0.5));
-    mast.forEach((m) => draw(m, (T - 2.5) / 0.8));
-    draw(jib, (T - 2.9) / 0.7);
-    draw(jibz, (T - 3.0) / 0.7);
-    cab.setAttribute("opacity", String(clamp((T - 3.4) / 0.3)));
-    draw(slabs[0], (T - 3.0) / 0.5);
-    walls.forEach((w, i) => draw(w, (T - 3.4 - i * 0.06) / 0.9));
-    sc.forEach((x, i) => draw(x, (T - 3.5 - i * 0.2) / 0.6));
-    const lift = (a: number, yEnd: number) => ({ on: T >= a - 0.5 && T < a + 1.2, y: lerp(-60, yEnd, io((T - a) / 1.2)), placed: T >= a + 1.2 });
+    // ---- Act 2: construction (t is time since the design act's extra length) ----
+    const t = T - SHIFT;
+    hatch.forEach((h) => draw(h, (t - 2.5) / 0.5));
+    mast.forEach((m) => draw(m, (t - 2.5) / 0.8));
+    draw(jib, (t - 2.9) / 0.7);
+    draw(jibz, (t - 3.0) / 0.7);
+    cab.setAttribute("opacity", String(clamp((t - 3.4) / 0.3)));
+    draw(slabs[0], (t - 3.0) / 0.5);
+    walls.forEach((w, i) => draw(w, (t - 3.4 - i * 0.06) / 0.9));
+    sc.forEach((x, i) => draw(x, (t - 3.5 - i * 0.2) / 0.6));
+    const lift = (a: number, yEnd: number) => ({ on: t >= a - 0.5 && t < a + 1.2, y: lerp(-60, yEnd, io((t - a) / 1.2)), placed: t >= a + 1.2 });
     const L1 = lift(4.6, slabY[1]), L2 = lift(6.2, slabY[2]);
     const cur = L1.on ? L1 : L2.on ? L2 : null;
     let tx = 800, cy = -60;
     if (cur) cy = cur.y;
-    else if (T < 4.1) {
-      tx = lerp(1300, 800, io((T - 3.3) / 0.8));
-      cy = lerp(-100, -60, io((T - 3.3) / 0.8));
-    } else if (T >= 5.8 && T < 6.2) cy = lerp(slabY[1], -60, clamp((T - 5.8) / 0.4));
-    else if (T >= 7.4) {
-      cy = lerp(slabY[2], -100, clamp((T - 7.4) / 0.4));
-      tx = lerp(800, 1180, io((T - 7.7) / 0.8));
+    else if (t < 4.1) {
+      tx = lerp(1300, 800, io((t - 3.3) / 0.8));
+      cy = lerp(-100, -60, io((t - 3.3) / 0.8));
+    } else if (t >= 5.8 && t < 6.2) cy = lerp(slabY[1], -60, clamp((t - 5.8) / 0.4));
+    else if (t >= 7.4) {
+      cy = lerp(slabY[2], -100, clamp((t - 7.4) / 0.4));
+      tx = lerp(800, 1180, io((t - 7.7) / 0.8));
     }
     trolley.setAttribute("x", String(tx - 9));
     cable.setAttribute("d", `M${tx} -111V${cy - 46}`);
@@ -292,53 +297,53 @@ export function mountBuildAnimation(svg: SVGSVGElement, uid: string) {
     }
     draw(slabs[1], L1.placed ? 1 : 0);
     draw(slabs[2], L2.placed ? 1 : 0);
-    draw(parapet, (T - 7.4) / 0.4);
+    draw(parapet, (t - 7.4) / 0.4);
     wins.forEach((w, i) => {
-      const v = (T - 7.5 - i * 0.1) / 0.2;
+      const v = (t - 7.5 - i * 0.1) / 0.2;
       draw(w, v);
       draw(mull[i], v);
     });
-    draw(stairs, (T - 8.0) / 0.7);
-    draw(stringer, (T - 8.3) / 0.3);
-    draw(rail, (T - 8.35) / 0.3);
-    draw(bal, (T - 8.4) / 0.4);
-    const wi = Math.floor((T - 7.5) / 0.1);
+    draw(stairs, (t - 8.0) / 0.7);
+    draw(stringer, (t - 8.3) / 0.3);
+    draw(rail, (t - 8.35) / 0.3);
+    draw(bal, (t - 8.4) / 0.4);
+    const wi = Math.floor((t - 7.5) / 0.1);
     sparks.forEach((sp, k) => {
-      if (T > 7.5 && T < 8.5 && wi >= 0 && wi < wins.length) {
+      if (t > 7.5 && t < 8.5 && wi >= 0 && wi < wins.length) {
         const yb = wi < 5 ? 360 : 210, x = wx[wi % 5] - 34;
-        const ang = (k / 7) * Math.PI * 1.2 + Math.PI * 0.9 + ((T * 37) % 1) * 0.4;
-        const r = 6 + ((T * 53 + k * 7) % 1) * 10;
+        const ang = (k / 7) * Math.PI * 1.2 + Math.PI * 0.9 + ((t * 37) % 1) * 0.4;
+        const r = 6 + ((t * 53 + k * 7) % 1) * 10;
         sp.setAttribute("d", `M${x} ${yb - 60}l${Math.cos(ang) * r} ${Math.sin(ang) * r}`);
         sp.setAttribute("opacity", "0.9");
       } else sp.setAttribute("opacity", "0");
     });
-    crane.setAttribute("opacity", String(clamp((T - 2.45) / 0.25) * (1 - clamp((T - 8.5) / 0.7))));
-    crane.setAttribute("transform", `translate(${io((T - 8.5) / 1) * 160} 0)`);
-    scf.setAttribute("opacity", String(1 - clamp((T - 8.6) / 0.5)));
-    const ph = T * 7, crewOut = 1 - clamp((T - 9.0) / 0.6);
-    const w1x = T < 5 ? lerp(-30, 250, clamp((T - 2.6) / 2.4)) : lerp(250, 700, clamp((T - 6.6) / 2));
+    crane.setAttribute("opacity", String(clamp((t - 2.45) / 0.25) * (1 - clamp((t - 8.5) / 0.7))));
+    crane.setAttribute("transform", `translate(${io((t - 8.5) / 1) * 160} 0)`);
+    scf.setAttribute("opacity", String(1 - clamp((t - 8.6) / 0.5)));
+    const ph = t * 7, crewOut = 1 - clamp((t - 9.0) / 0.6);
+    const w1x = t < 5 ? lerp(-30, 250, clamp((t - 2.6) / 2.4)) : lerp(250, 700, clamp((t - 6.6) / 2));
     W1.setAttribute("transform", `translate(${w1x} 370)`);
-    W1.pose(ph, (T > 2.6 && T < 5) || (T > 6.6 && T < 8.6), false);
-    W1.setAttribute("opacity", String((T > 2.6 ? 1 : 0) * crewOut));
-    W3.setAttribute("transform", `translate(1310 ${T < 6 ? lerp(370, 210, clamp((T - 4) / 2)) : 210})`);
-    W3.pose(ph * 1.3, false, T > 4 && T < 6);
-    W3.setAttribute("opacity", String((T > 3.9 ? 1 : 0) * crewOut));
-    W2.setAttribute("transform", `translate(${520 + Math.sin((T - 6) * 0.9) * 130} ${slabY[1]})`);
+    W1.pose(ph, (t > 2.6 && t < 5) || (t > 6.6 && t < 8.6), false);
+    W1.setAttribute("opacity", String((t > 2.6 ? 1 : 0) * crewOut));
+    W3.setAttribute("transform", `translate(1310 ${t < 6 ? lerp(370, 210, clamp((t - 4) / 2)) : 210})`);
+    W3.pose(ph * 1.3, false, t > 4 && t < 6);
+    W3.setAttribute("opacity", String((t > 3.9 ? 1 : 0) * crewOut));
+    W2.setAttribute("transform", `translate(${520 + Math.sin((t - 6) * 0.9) * 130} ${slabY[1]})`);
     W2.pose(ph, true, false);
-    W2.setAttribute("opacity", String(clamp((T - 6) / 0.4) * crewOut));
+    W2.setAttribute("opacity", String(clamp((t - 6) / 0.4) * crewOut));
 
     // ---- Act 3: interiors ----
-    furniture.forEach((x) => draw(x.e, (T - x.a) / x.d));
-    markers.forEach((m, i) => draw(m, (T - 10.6 - i * 0.12) / 0.35));
-    mtext.forEach((m, i) => typeText(m.e, m.full, (T - 10.8 - i * 0.12) / 0.35));
-    typeText(label, labelFull, (T - 10.9) / 0.7);
-    const lv = (T - 11.2) / 1.4;
+    furniture.forEach((x) => draw(x.e, (t - x.a) / x.d));
+    markers.forEach((m, i) => draw(m, (t - 10.6 - i * 0.12) / 0.35));
+    mtext.forEach((m, i) => typeText(m.e, m.full, (t - 10.8 - i * 0.12) / 0.35));
+    typeText(label, labelFull, (t - 10.9) / 0.7);
+    const lv = (t - 11.2) / 1.4;
     lights.forEach((l, i) => {
       const k = clamp(lv * 1.6 - i * 0.06);
       l.setAttribute("opacity", String(0.14 * k));
       glows[i].setAttribute("opacity", String(0.22 * k));
     });
-    lamps.forEach((l, i) => l.setAttribute("opacity", String(0.55 * clamp((T - 11.1 - i * 0.15) / 0.8))));
+    lamps.forEach((l, i) => l.setAttribute("opacity", String(0.55 * clamp((t - 11.1 - i * 0.15) / 0.8))));
   }
 
   renderAt(0);
