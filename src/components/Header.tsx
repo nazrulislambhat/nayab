@@ -4,10 +4,13 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/content";
 import { site, studioAddressLine } from "@/lib/site";
-import { Wordmark } from "./Wordmark";
+import { FLOOR_PLAN } from "@/lib/drawings";
+import { BrandLockup } from "./Brand";
+import { Drawing } from "./Drawing";
 
 const links = [
   { href: "#work", label: "Projects" },
+  { href: "#services", label: "Services" },
   { href: "#approach", label: "Approach" },
   { href: "#process", label: "Process" },
   { href: "#contact", label: "Contact" },
@@ -23,9 +26,8 @@ function MenuIcon({ open }: { open: boolean }) {
   );
 }
 
-/** Fixed header. Light over the hero; on the page it hides while scrolling down and returns on the way up. */
+/** Fixed blueprint header. It hides while scrolling down past the hero and returns on the way up. The menu opens as a drawer. */
 export function Header() {
-  const [overHero, setOverHero] = useState(true);
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
@@ -40,7 +42,6 @@ export function Header() {
       frame = 0;
       const y = window.scrollY;
       const pastHero = y > window.innerHeight - 80;
-      setOverHero(!pastHero);
       if (!pastHero) {
         setHidden(false);
         last = y;
@@ -75,69 +76,80 @@ export function Header() {
     };
   }, [open]);
 
-  const light = overHero || open;
-
   return (
     <>
       <header
-        className={`gutter fixed inset-x-0 top-0 z-50 flex h-[var(--header-h)] items-center justify-between transition-[transform,background-color,color] duration-500 ease-out ${
-          light ? "bg-transparent text-white" : "bg-page text-ink"
-        } ${hidden && !open ? "-translate-y-full" : "translate-y-0"}`}
+        className={`tex-navy fixed inset-x-0 top-0 z-50 flex h-[var(--header-h)] items-center justify-between border-b border-gold/30 px-[max(20px,3.4vw)] transition-transform duration-500 ease-out ${
+          hidden && !open ? "-translate-y-full" : "translate-y-0"
+        }`}
       >
-        <a href="#top" aria-label={`${site.name}, back to top`} className="text-[15px]">
-          <Wordmark />
+        <a href="#top" aria-label={`${site.name}, back to top`}>
+          <BrandLockup priority />
         </a>
-        <button
-          ref={toggleRef}
-          type="button"
-          aria-expanded={open}
-          aria-controls="site-menu"
-          onClick={() => setOpen((v) => !v)}
-          className={`flex min-h-11 items-center gap-4 rounded-[4px] px-3.5 text-[13px] backdrop-blur-md transition-colors ${
-            light ? "bg-charcoal/55 text-white hover:bg-charcoal/80" : "bg-chip text-ink hover:bg-line"
-          }`}
-        >
-          <span>{open ? "Close" : "Menu"}</span>
-          <MenuIcon open={open} />
-        </button>
+        <div className="flex items-center gap-8">
+          <a href="#contact" className="line-link hidden text-ivory sm:inline-flex">
+            Start a project
+          </a>
+          <button
+            ref={toggleRef}
+            type="button"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen((v) => !v)}
+            className="btn btn-gold min-h-11 gap-4 px-4 font-sans text-[13px] font-normal normal-case tracking-normal"
+          >
+            <span>{open ? "Close" : "Menu"}</span>
+            <MenuIcon open={open} />
+          </button>
+        </div>
       </header>
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            id="site-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site menu"
-            className="gutter fixed inset-0 z-[45] flex flex-col justify-between gap-12 overflow-y-auto bg-charcoal pb-8 pt-[calc(var(--header-h)+40px)] text-white"
-            initial={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
-            animate={reduce ? { opacity: 1 } : { clipPath: "inset(0 0 0% 0)" }}
-            exit={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.8, ease }}
-          >
-            <div className="grid gap-12 border-t border-line-dark pt-4 md:grid-cols-12">
-              <div className="md:col-span-5">
-                <p className="small mb-3 text-soft">Our services</p>
-                <ul>
-                  {services.map((s, i) => (
-                    <li key={s.id} className="overflow-hidden">
-                      <motion.a
-                        href="#services"
-                        onClick={() => setOpen(false)}
-                        className="block text-[clamp(38px,4.4vw,80px)] leading-[1.06] tracking-[-0.035em] transition-colors hover:text-peach"
-                        initial={reduce ? false : { y: "100%" }}
-                        animate={{ y: "0%" }}
-                        transition={{ duration: 0.9, delay: 0.25 + i * 0.07, ease }}
-                      >
+          <>
+            <motion.div
+              aria-hidden="true"
+              className="fixed inset-0 z-[44] bg-[rgb(12_14_20/0.6)]"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+              onClick={() => setOpen(false)}
+            />
+            <motion.div
+              id="site-menu"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site menu"
+              className="tex-navy fixed bottom-0 right-0 top-[var(--header-h)] z-[45] flex w-full flex-col overflow-y-auto border-l border-gold/40 px-[max(24px,3.4vw)] pb-8 pt-12 sm:w-[min(560px,100vw)]"
+              initial={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
+              animate={reduce ? { opacity: 1 } : { clipPath: "inset(0 0 0% 0)" }}
+              exit={reduce ? { opacity: 0 } : { clipPath: "inset(0 0 100% 0)" }}
+              transition={{ duration: 0.8, ease }}
+            >
+              <Drawing drawing={FLOOR_PLAN} amount={0.1} className="pointer-events-none absolute bottom-24 right-6 w-[300px] text-ivory/15" />
+              <p className="small mb-3 text-ivory/60">Our services</p>
+              <ul>
+                {services.map((s, i) => (
+                  <li key={s.id} className="overflow-hidden border-t border-ivory/15">
+                    <motion.a
+                      href="#services"
+                      onClick={() => setOpen(false)}
+                      className="group flex items-baseline gap-6 py-4"
+                      initial={reduce ? false : { y: "100%" }}
+                      animate={{ y: "0%" }}
+                      transition={{ duration: 0.9, delay: 0.25 + i * 0.07, ease }}
+                    >
+                      <span className="text-[12px] text-gold">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="font-display text-[clamp(34px,3.4vw,46px)] font-light leading-[1.1] transition-[color,transform] duration-500 group-hover:translate-x-2 group-hover:text-gold">
                         {s.title}
-                      </motion.a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <nav aria-label="Primary" className="md:col-span-4 md:col-start-7">
-                <p className="small mb-3 text-soft">Explore</p>
-                <ul className="flex flex-col gap-1">
+                      </span>
+                    </motion.a>
+                  </li>
+                ))}
+              </ul>
+              <nav aria-label="Primary" className="mt-8">
+                <ul className="flex flex-wrap gap-x-7 gap-y-1">
                   {links.map((l, i) => (
                     <motion.li
                       key={l.href}
@@ -145,25 +157,22 @@ export function Header() {
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.7, delay: 0.4 + i * 0.05, ease }}
                     >
-                      <a
-                        href={l.href}
-                        onClick={() => setOpen(false)}
-                        className="text-[clamp(24px,2vw,36px)] tracking-[-0.03em] text-soft transition-colors hover:text-white"
-                      >
+                      <a href={l.href} onClick={() => setOpen(false)} className="line-link text-[15px] text-ivory/80 hover:text-ivory">
                         {l.label}
                       </a>
                     </motion.li>
                   ))}
                 </ul>
               </nav>
-            </div>
-            <div className="small flex flex-wrap justify-between gap-4 border-t border-line-dark pt-4 text-soft">
-              <a href={`mailto:${site.email}`} className="hover:text-white">
-                {site.email}
-              </a>
-              <span>{studioAddressLine}</span>
-            </div>
-          </motion.div>
+              <div className="small mt-auto flex flex-col gap-1 pt-12 text-ivory/70">
+                <a href={`mailto:${site.email}`} className="self-start hover:text-ivory">
+                  {site.email}
+                </a>
+                <span>{site.phones[0]}</span>
+                <span>{studioAddressLine}</span>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

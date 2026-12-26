@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { whatsappHref } from "@/lib/site";
-import { Wordmark } from "./Wordmark";
+import { BrandLockup } from "./Brand";
 
 function WhatsAppGlyph() {
   return (
@@ -28,9 +28,9 @@ export function WhatsAppWidget() {
             transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}
             className="w-[300px] origin-bottom-right overflow-hidden bg-page shadow-[0_24px_60px_rgba(0,0,0,0.22)]"
           >
-            <div className="flex flex-col gap-1 bg-charcoal px-[22px] py-5 text-white">
-              <Wordmark className="text-[15px]" />
-              <span className="text-[13px] text-soft">Design studio on WhatsApp</span>
+            <div className="tex-navy flex flex-col gap-2 px-[22px] py-5">
+              <BrandLockup />
+              <span className="text-[13px] text-ivory/70">Design studio on WhatsApp</span>
             </div>
             <div className="flex flex-col gap-4 p-[22px]">
               <p className="bg-mist px-4 py-3.5 text-[15px] leading-[1.5] text-ink">
@@ -55,9 +55,9 @@ export function WhatsAppWidget() {
         aria-expanded={open}
         aria-controls="wa-panel"
         aria-label={open ? "Close WhatsApp chat" : "Chat with Nayab Spaces on WhatsApp"}
-        className="flex items-center gap-3 rounded-[4px] bg-charcoal py-1.5 pl-1.5 pr-[18px] text-[13px] text-white shadow-[0_12px_32px_rgba(0,0,0,0.22)] max-sm:pr-1.5"
+        className="tex-navy cut cut-hover flex items-center gap-3 py-1.5 pl-1.5 pr-[18px] text-[13px] shadow-[inset_0_0_0_1px_rgb(202_159_86/0.45)] transition-transform hover:-translate-y-0.5 max-sm:pr-1.5"
       >
-        <span className="flex h-[38px] w-[38px] items-center justify-center rounded-[3px] bg-whatsapp">
+        <span className="flex h-[38px] w-[38px] items-center justify-center bg-whatsapp">
           <WhatsAppGlyph />
         </span>
         <span className="max-sm:hidden">{open ? "Close" : "Chat with us"}</span>

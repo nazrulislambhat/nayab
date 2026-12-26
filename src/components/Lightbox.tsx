@@ -72,7 +72,7 @@ export function Lightbox({ index, onClose, onPrev, onNext }: LightboxProps) {
           />
           <motion.div
             ref={panelRef}
-            className="relative flex max-h-[90vh] w-full max-w-[1040px] flex-wrap overflow-auto bg-page"
+            className="relative flex max-h-[90vh] w-full max-w-[1040px] flex-wrap overflow-auto tex-paper"
             initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8, scale: 0.98 }}
@@ -99,10 +99,10 @@ export function Lightbox({ index, onClose, onPrev, onNext }: LightboxProps) {
               <p className="small text-muted">{project.meta}</p>
               <p className="text-[17px] leading-[1.55]">{project.story}</p>
               <div className="mt-auto flex gap-3 pt-6">
-                <button type="button" onClick={onPrev} className="min-h-11 border border-line px-5 text-[14px] transition-colors hover:border-ink">
+                <button type="button" onClick={onPrev} className="btn btn-navy">
                   ← Prev
                 </button>
-                <button type="button" onClick={onNext} className="min-h-11 border border-line px-5 text-[14px] transition-colors hover:border-ink">
+                <button type="button" onClick={onNext} className="btn btn-navy">
                   Next →
                 </button>
               </div>

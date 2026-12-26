@@ -1,10 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Montserrat } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
 const geist = Geist({
   variable: "--font-geist",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  variable: "--font-montserrat",
   subsets: ["latin"],
   weight: ["300", "400", "500"],
   display: "swap",
@@ -61,15 +68,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#262626",
+  themeColor: "#1f2944",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // The intro script adds a class to <html> before hydration.
-    <html lang="en" className={`${geist.variable} h-full`} suppressHydrationWarning>
-      <body className="flex min-h-full flex-col bg-page font-sans text-ink">{children}</body>
+    <html lang="en" className={`${geist.variable} ${montserrat.variable} h-full`} suppressHydrationWarning>
+      <body className="tex-paper flex min-h-full flex-col font-sans text-ink">{children}</body>
     </html>
   );
 }

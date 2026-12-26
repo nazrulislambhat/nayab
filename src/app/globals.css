@@ -1,35 +1,45 @@
 @import "tailwindcss";
 
 /*
- * Nayab Spaces design tokens.
- * White pages and charcoal frames, with five muted architectural colours for the
- * service panels and feature blocks. Square corners throughout; only the small
- * round arrow chips are circles.
+ * Nayab Spaces design tokens: the "Blueprint" direction.
+ * Three colours only (Midnight Navy, Royal Gold, Ivory Stone) plus tints. No flat backgrounds:
+ * every surface carries a texture (concrete, drafting paper, plaster, brushed gold) or line work.
+ * No rounded corners; buttons have two opposite corners cut at 45° that close on hover.
  */
 :root {
-  --page: #ffffff;
-  --ink: #111111; /* primary text */
-  --charcoal: #262626; /* intro, menu, footer */
-  --charcoal-2: #403937; /* footer lower band */
-  --muted: #6b6b6b; /* secondary text on light */
-  --faint: #c4c4c4; /* statement text before it fills in */
-  --soft: #a9a9a9; /* secondary text on dark */
-  --line: #e2e2e2;
-  --line-dark: #4a4442;
-  --chip: #e4e4e4; /* round arrow chip */
+  --navy: #1f2944;
+  --navy-2: #2c3858;
+  --gold: #ca9f56;
+  --gold-ink: #85662d; /* gold for small text on light backgrounds (meets AA) */
+  --stone: #dbc8b0;
+  --paper: #f1eadf;
+  --ivory: #f1eadf; /* text on navy */
 
-  --taupe: #625653;
-  --rust: #925434; /* also the accent on white */
-  --mist: #c9d3df;
-  --sage: #707569;
-  --peach: #e3c1aa;
+  /* Older token names kept for the components that use them (intro, lightbox, WhatsApp, 404). */
+  --page: var(--paper);
+  --ink: var(--navy);
+  --charcoal: var(--navy);
+  --charcoal-2: var(--navy-2);
+  --muted: #565d73;
+  --faint: #b8b0a2;
+  --soft: #aab0c2;
+  --line: #d6cab6;
+  --line-dark: #3b4667;
+  --chip: #e2d5c1;
+  --rust: var(--gold-ink);
+  --mist: #e8dfd1;
+  --peach: var(--stone);
+  --taupe: #6b6253;
+  --sage: #6c7160;
 
   --error: #a33a24;
   --whatsapp: #25d366;
   --whatsapp-ink: #0b2a16;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --header-h: 72px;
+  --header-h: 76px;
+  --cut: 12px; /* default corner cut for .cut shapes */
+  --btn-cut: 12px; /* buttons always use this, whatever their container sets */
   --intro-delay: 1.9s; /* hero animations wait for the intro */
 }
 .intro-seen {
@@ -37,6 +47,13 @@
 }
 
 @theme inline {
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-gold: var(--gold);
+  --color-gold-ink: var(--gold-ink);
+  --color-stone: var(--stone);
+  --color-paper: var(--paper);
+  --color-ivory: var(--ivory);
   --color-page: var(--page);
   --color-ink: var(--ink);
   --color-charcoal: var(--charcoal);
@@ -57,6 +74,7 @@
   --color-whatsapp-ink: var(--whatsapp-ink);
 
   --font-sans: var(--font-geist), Helvetica, Arial, sans-serif;
+  --font-display: var(--font-montserrat), var(--font-geist), Helvetica, Arial, sans-serif;
 
   --ease-out: var(--ease-out);
 }
@@ -66,7 +84,6 @@ html {
 }
 
 body {
-  background: var(--page);
   color: var(--ink);
   font-family: var(--font-geist), Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -89,55 +106,231 @@ button:disabled,
 }
 
 :focus-visible {
-  outline: 2px solid var(--rust);
+  outline: 2px solid var(--gold);
   outline-offset: 3px;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+  }
 }
 
 @layer components {
   .gutter {
-    padding-inline: max(20px, 3vw);
+    padding-inline: max(20px, 7.2vw);
   }
 
+  /* ---------- Textured surfaces ---------- */
+  /* Drafting grid: 24px minor and 120px major lines over a texture photo. */
+  .tex-navy {
+    --grid: rgb(241 234 223 / 0.035);
+    --grid-major: rgb(241 234 223 / 0.07);
+    background-color: var(--navy);
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      url("/textures/navy-concrete.jpg");
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, cover;
+    background-position: center top;
+    color: var(--ivory);
+  }
+  .tex-paper {
+    --grid: rgb(31 41 68 / 0.03);
+    --grid-major: rgb(31 41 68 / 0.055);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      url("/textures/light-paper.jpg");
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, cover;
+    background-position: center top;
+  }
+  .tex-stone {
+    --grid: rgb(31 41 68 / 0.03);
+    --grid-major: rgb(31 41 68 / 0.06);
+    background-color: var(--stone);
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      url("/textures/stone-plaster.jpg");
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px, cover;
+  }
+  .tex-gold {
+    background: var(--gold) url("/textures/gold-brushed.jpg") center / cover;
+  }
+
+  /* ---------- Type ---------- */
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    line-height: 1.6;
+  }
   .display {
-    font-size: clamp(40px, 4.4vw, 84px);
-    font-weight: 400;
-    letter-spacing: -0.035em;
-    line-height: 1.02;
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4vw, 60px);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
   }
   .title {
-    font-size: clamp(30px, 2.6vw, 50px);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1.05;
+    font-family: var(--font-display);
+    font-size: clamp(30px, 2.8vw, 42px);
+    font-weight: 300;
+    letter-spacing: -0.005em;
+    line-height: 1.15;
   }
   .small {
     font-size: 13px;
-    line-height: 1.35;
+    line-height: 1.45;
   }
 
-  /* Text link followed by a small round arrow chip. */
-  .chip-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    font-size: 15px;
+  /* ---------- Cut corners ----------
+   * Top-right and bottom-left corners are cut at 45°. On hover the cut closes to a square;
+   * both shapes have six points, so the browser animates between them. */
+  .cut {
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+    transition: clip-path 0.6s var(--ease-out);
   }
-  .chip-link .chip {
+  .cut-hover:hover,
+  .cut-hover:focus-visible,
+  .group:hover > .cut-on-group,
+  .group:focus-visible > .cut-on-group {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%, 0 100%);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    position: relative;
     display: inline-flex;
-    width: 26px;
-    height: 26px;
+    min-height: 48px;
     align-items: center;
     justify-content: center;
-    border-radius: 999px;
-    background: var(--chip);
-    color: var(--ink);
-    transition: transform 0.4s var(--ease-out), background-color 0.3s;
+    gap: 14px;
+    overflow: hidden;
+    padding: 0 28px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, calc(100% - var(--btn-cut)) 0, 100% var(--btn-cut), 100% 100%, var(--btn-cut) 100%, 0 calc(100% - var(--btn-cut)));
+    transition:
+      clip-path 0.6s var(--ease-out),
+      transform 0.25s var(--ease-out),
+      background-color 0.4s;
   }
-  .chip-link:hover .chip {
+  /* A soft light sweeps across the button on hover. */
+  .btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.28) 50%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 0.9s var(--ease-out);
+    pointer-events: none;
+  }
+  .btn:hover,
+  .btn:focus-visible {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 100% 100%, 0 100%, 0 100%);
+  }
+  .btn:hover::after,
+  .btn:focus-visible::after {
+    transform: translateX(120%);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn .btn-arrow {
+    transition: transform 0.4s var(--ease-out);
+  }
+  .btn:hover .btn-arrow {
     transform: translateX(4px);
-    background: var(--ink);
-    color: var(--page);
+  }
+  .btn-gold {
+    color: var(--navy);
+    background: var(--gold) url("/textures/gold-brushed.jpg") center / cover;
+  }
+  .btn-navy {
+    color: var(--ivory);
+    background: var(--navy) url("/textures/navy-concrete.jpg") center / cover;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+  }
+
+  /* Text link with a gold underline that redraws on hover. */
+  .line-link {
+    position: relative;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .line-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    height: 1px;
+    background: var(--gold);
+    transform-origin: right;
+    transition: transform 0.6s var(--ease-out);
+  }
+  .line-link:hover::after {
+    transform: scaleX(0);
+    transform-origin: right;
+    animation: line-redraw 0.9s var(--ease-out) 0.15s forwards;
+  }
+  .line-link .arrow {
+    transition: transform 0.4s var(--ease-out);
+  }
+  .line-link:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  /* ---------- Line drawings ---------- */
+  /* Paths draw themselves in when the drawing is in view (Drawing.tsx adds .is-drawn). */
+  .drawing path,
+  .drawing rect,
+  .drawing circle {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 2.4s var(--ease-out);
+  }
+  .drawing text {
+    opacity: 0;
+    transition: opacity 1s ease 1.2s;
+  }
+  .drawing.is-drawn path,
+  .drawing.is-drawn rect,
+  .drawing.is-drawn circle {
+    stroke-dashoffset: 0;
+  }
+  .drawing.is-drawn text {
+    opacity: 1;
+  }
+  .drawing [fill^="url"] {
+    stroke-dasharray: none;
+  }
+}
+
+@keyframes line-redraw {
+  from {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  to {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 }
 
@@ -167,6 +360,16 @@ button:disabled,
     transform: translateY(18px);
   }
 }
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes rule-in-y {
+  from {
+    transform: scaleY(0);
+  }
+}
 
 .intro {
   clip-path: inset(0 0 0 0);
@@ -181,6 +384,14 @@ button:disabled,
 /* Set --d on the element for its own stagger. */
 .anim-rise-blur {
   animation: rise-blur 1s var(--ease-out) calc(var(--intro-delay) + var(--d, 0s)) both;
+}
+.anim-rule-x {
+  transform-origin: left;
+  animation: rule-in 1.4s var(--ease-out) calc(var(--intro-delay) + var(--d, 0s)) both;
+}
+.anim-rule-y {
+  transform-origin: top;
+  animation: rule-in-y 1.4s var(--ease-out) calc(var(--intro-delay) + var(--d, 0s)) both;
 }
 
 /* Returning visitors in the same session skip the intro. */
@@ -197,8 +408,18 @@ button:disabled,
   }
   .intro-word,
   .anim-hero-in,
-  .anim-rise-blur {
+  .anim-rise-blur,
+  .anim-rule-x,
+  .anim-rule-y {
     animation: none !important;
+  }
+  .drawing path,
+  .drawing rect,
+  .drawing circle {
+    stroke-dashoffset: 0;
+  }
+  .drawing text {
+    opacity: 1;
   }
   *,
   *::before,

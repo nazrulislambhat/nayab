@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Intro } from "@/components/Intro";
 import { Process } from "@/components/Process";
-import { ServiceStack } from "@/components/ServiceStack";
+import { Services } from "@/components/Services";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 import { Work } from "@/components/Work";
 import { homeStructuredData } from "@/lib/structured-data";
@@ -24,8 +24,8 @@ export default function Home() {
       <Header />
       <main id="main" className="flex-1">
         <Hero />
-        <ServiceStack />
         <Approach />
+        <Services />
         <Work />
         <Process />
         <Contact />
