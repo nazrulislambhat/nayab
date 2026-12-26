@@ -10,6 +10,9 @@ export const site = {
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
   whatsappMessage: "Hi Nayab Spaces, I'd like to discuss a project.",
   studioAddress: "Electronic City",
+  /** Full studio address, as shown in the contact section and footer. */
+  studioLines: ["G 603, Godrej Nurture", "Electronic City Phase 1", "Bengaluru 560100"],
+  phones: ["998 602 1234", "998 604 1234"],
   city: "Bengaluru",
   region: "Karnataka",
   country: "IN",

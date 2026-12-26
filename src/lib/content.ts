@@ -1,6 +1,7 @@
 // All site copy and portfolio data. Edit here; components read from this file.
+// Project names, cities and photos are samples until the studio's own renders are added.
 
-export type ProjectCategory = "Residential" | "Workplace & Hospitality";
+export type ProjectCategory = "Residential";
 
 export type Project = {
   slug: string;
@@ -13,178 +14,110 @@ export type Project = {
   story: string;
   /** CSS object-position for the card crop. */
   focus?: string;
-  /** Landscape source photo (used for gallery widths). */
-  landscape?: boolean;
 };
 
 export const projects: Project[] = [
   {
-    slug: "travertine-kitchen",
-    title: "The Travertine Kitchen",
+    slug: "kesara-entry",
+    title: "Kesara Entry",
     category: "Residential",
-    city: "[CITY]",
+    city: "City",
+    meta: "Residence · Entrance & living · Lighting design",
+    image: "/images/hero-living.jpg",
+    alt: "Double-height living room with tall windows, a staircase and a sculptural chandelier",
+    story: "A double-height room in limestone and fluted walnut, planned around how the afternoon sun moves.",
+    focus: "32% 50%",
+  },
+  {
+    slug: "kesara-kitchen",
+    title: "Kesara Kitchen",
+    category: "Residential",
+    city: "City",
     meta: "Residence · Kitchen & dining · Turnkey",
     image: "/images/kitchen.jpg",
     alt: "Kitchen with a grey stone island, tall wooden cabinets and a large window",
-    story:
-      "Handle-less smoked oak, a waterfall island in honed travertine and brass pendants hung low for warmth. [PROJECT STORY]",
+    story: "Handle-less smoked oak, a waterfall island in honed stone and pendants hung low for warmth.",
   },
   {
-    slug: "linen-walnut-suite",
-    title: "Linen & Walnut Suite",
+    slug: "dining-room",
+    title: "Dining room",
     category: "Residential",
-    city: "[CITY]",
-    meta: "Villa · Primary bedroom · Bespoke joinery",
-    image: "/images/bedroom.jpg",
-    alt: "Bed with white pillows and a striped blanket against a slatted oak headboard",
-    story:
-      "An upholstered linen wall, walnut niches with concealed light and layered bedding in oat and olive. [PROJECT STORY]",
-  },
-  {
-    slug: "house-of-light",
-    title: "House of Light",
-    category: "Residential",
-    city: "[CITY]",
-    meta: "Residence · Full interior · Lighting design",
-    image: "/images/hero-living.jpg",
-    alt: "Double-height living room with tall windows, a staircase and a sculptural chandelier",
-    story:
-      "A double-height room in limestone and fluted walnut, planned around how the afternoon sun moves. [PROJECT STORY]",
-    landscape: true,
-  },
-  {
-    slug: "olive-dining-room",
-    title: "The Olive Dining Room",
-    category: "Residential",
-    city: "[CITY]",
+    city: "City",
     meta: "Residence · Dining · Lighting design",
     image: "/images/dining.jpg",
     alt: "Dining room with a dark table, pale upholstered chairs and a ring chandelier",
-    story:
-      "Olive lime-plaster walls, a round walnut table and a sculptural brass chandelier for long dinners. [PROJECT STORY]",
+    story: "Soft plaster walls, a round walnut table and a sculptural chandelier for long dinners.",
   },
   {
-    slug: "stone-bath-retreat",
-    title: "Stone Bath Retreat",
+    slug: "stone-bath",
+    title: "Stone bath",
     category: "Residential",
-    city: "[CITY]",
+    city: "City",
     meta: "Villa · Primary bath · Stone work",
     image: "/images/bath.jpg",
     alt: "Bathroom with a copper freestanding tub, a stone floor and an open skylight",
-    story:
-      "A freestanding stone tub, travertine throughout and an arched niche washed in warm light. [PROJECT STORY]",
+    story: "A freestanding tub on crazy-paved stone under an open skylight.",
   },
   {
-    slug: "arch-house-foyer",
-    title: "Arch House Foyer",
+    slug: "study",
+    title: "Study",
     category: "Residential",
-    city: "[CITY]",
-    meta: "Residence · Entrance & stair · Joinery",
-    image: "/images/foyer.jpg",
-    alt: "Arched opening onto a curved white staircase",
-    story:
-      "A curved limestone stair and a single walnut console — an entrance that slows you down. [PROJECT STORY]",
-  },
-  {
-    slug: "walnut-study",
-    title: "The Walnut Study",
-    category: "Workplace & Hospitality",
-    city: "[CITY]",
-    meta: "Private office · Library · Bespoke joinery",
+    city: "City",
+    meta: "Residence · Study · Bespoke joinery",
     image: "/images/study.jpg",
     alt: "Study with built-in shelves and deep green walls, seen through a dark doorway",
-    story:
-      "Floor-to-ceiling walnut shelving, a stone desk and deep olive walls for focused work. [PROJECT STORY]",
-    landscape: true,
-  },
-  {
-    slug: "olive-lounge",
-    title: "The Olive Lounge",
-    category: "Workplace & Hospitality",
-    city: "[CITY]",
-    meta: "Boutique hotel · Lounge & bar",
-    image: "/images/lounge.jpg",
-    alt: "Wood-panelled lounge with curved teal velvet sofas and table lamps",
-    story:
-      "Olive velvet, walnut panelling and a brass-and-marble bar — a lounge with the calm of a home. [PROJECT STORY]",
-    landscape: true,
+    story: "Built-in shelving, a stone desk and deep olive walls for focused work at home.",
   },
 ];
 
-/** A run of text; accent runs are set in the serif italic. */
-export const projectFilters = ["All", "Residential", "Workplace & Hospitality"] as const;
-export type ProjectFilter = (typeof projectFilters)[number];
+/** Project shown as a placeholder tile until its image is ready. */
+export const placeholderProject = { title: "Hampi Elevation", city: "City", note: "Hampi elevation image goes here" };
 
-export type Segment = { text: string; accent?: boolean };
+export const projectFilters = ["All", "Residential"] as const;
+export type ProjectFilter = (typeof projectFilters)[number];
 
 export type Service = {
   id: string;
   title: string;
-  statement: Segment[];
   body: string;
   points: string[];
   image: string;
-  thumb: string;
+  alt: string;
 };
 
 export const services: Service[] = [
   {
-    id: "interiors",
-    title: "Interiors",
-    statement: [
-      { text: "Every room starts with how you live in it, then each surface and seam is drawn to " },
-      { text: "fit.", accent: true },
-    ],
-    body: "Complete interiors for homes, workplaces and hospitality: space planning, bespoke joinery, lighting, materials, furniture and styling, delivered turnkey.",
-    points: ["Residences & villas", "Kitchens & joinery", "Offices & lounges", "Lighting & styling"],
-    image: "/images/lounge.jpg",
-    thumb: "/images/kitchen.jpg",
-  },
-  {
     id: "design",
     title: "Design",
-    statement: [
-      { text: "A brief becomes layouts, 3D views and drawings you can " },
-      { text: "build from.", accent: true },
-    ],
-    body: "Architectural and spatial design: concept, layouts, 3D visualisation and detailed working drawings.",
-    points: ["Concept & layouts", "3D visualisation", "Working drawings", "Material palettes"],
-    image: "/images/study.jpg",
-    thumb: "/images/materials.jpg",
+    body: "Architectural and spatial design, worked out before site work begins.",
+    points: ["Concept and layouts", "3D visualisation", "Working drawings", "Material palettes"],
+    image: "/images/materials.jpg",
+    alt: "Stone, fabric and veneer samples laid out on a table",
   },
   {
     id: "construction",
     title: "Construction",
-    statement: [
-      { text: "One site team from foundation to " },
-      { text: "handover", accent: true },
-      { text: ", so the finished space matches the " },
-      { text: "drawing.", accent: true },
-    ],
-    body: "Civil work, renovation and build, with one accountable site team from the first day on site to the keys.",
+    body: "One accountable site team from the first day to the keys.",
     points: ["Civil work", "Renovation", "Site management", "Handover"],
     image: "/images/foyer.jpg",
-    thumb: "/images/bath.jpg",
+    alt: "Arched opening onto a curved white staircase",
+  },
+  {
+    id: "interiors",
+    title: "Interiors",
+    body: "Complete interiors for homes and workspaces, delivered turnkey.",
+    points: ["Space planning", "Bespoke joinery", "Lighting and materials", "Furniture and styling"],
+    image: "/images/lounge.jpg",
+    alt: "Wood-panelled lounge with curved teal velvet sofas and table lamps",
   },
 ];
 
-export const projectsStatement: Segment[] = [
-  { text: "Homes, workplaces and hospitality, " },
-  { text: "drawn and built", accent: true },
-  { text: " by one " },
-  { text: "studio.", accent: true },
-];
-
 export const processSteps = [
-  { numeral: "I", title: "Listen", body: "A site visit and an unhurried conversation about how you live, work and host." },
-  { numeral: "II", title: "Concept & materials", body: "Layouts, 3D views and a physical material palette you can hold." },
-  { numeral: "III", title: "Detail & estimate", body: "Working drawings and a transparent, itemised budget — no surprises later." },
-  { numeral: "IV", title: "Build & handover", body: "Our site team delivers, styles every shelf and hands you the keys." },
+  { title: "Listen", body: "A site visit and an unhurried conversation about your needs and your budget." },
+  { title: "Proposal", body: "What suits you and your space, along with our fees." },
+  { title: "Concept and materials", body: "Layouts, 3D views and a physical material palette you can hold." },
+  { title: "Detail and estimate", body: "Working drawings and a transparent, itemised budget." },
+  { title: "Build and handover", body: "Our team builds, finishes and hands you the keys." },
 ] as const;
 
-export const projectTypes = [
-  "Interiors",
-  "Design",
-  "Construction",
-  "Design + build (all three)",
-] as const;
+export const projectTypes = ["Interiors", "Design", "Construction", "Design + build (all three)"] as const;

@@ -1,7 +1,8 @@
-import Image from "next/image";
 import { services } from "@/lib/content";
+import { BUILDING_SECTION } from "@/lib/drawings";
 import { site } from "@/lib/site";
-import { Wordmark } from "./Wordmark";
+import { BrandLogo } from "./Brand";
+import { Drawing } from "./Drawing";
 
 const nav = [
   { href: "#work", label: "Projects" },
@@ -10,97 +11,85 @@ const nav = [
   { href: "#contact", label: "Contact" },
 ];
 
-const social = [
-  { href: site.social.instagram, label: "Instagram" },
-  { href: site.social.pinterest, label: "Pinterest" },
-];
-
 // Cached so the prerendered page can reuse it (Cache Components).
 async function copyrightYear() {
   "use cache";
   return new Date().getFullYear();
 }
 
+const colTitle = "eyebrow mb-4 text-[10px] text-gold";
+const linkCls = "line-link min-h-0 py-1 text-[14px] text-ivory/90 after:bottom-0.5 hover:text-ivory";
+
+/** Blueprint footer: logo, links and studio details over a building section that draws itself in. */
 export async function Footer() {
   const year = await copyrightYear();
   return (
-    <footer className="bg-charcoal text-white">
-      <div className="relative min-h-[88svh] overflow-hidden">
-        <Image src="/images/study.jpg" alt="" fill sizes="100vw" className="object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
-        <div className="gutter relative grid gap-12 pt-[calc(var(--header-h)+24px)] md:grid-cols-12 md:gap-2">
-          <div className="border-t border-white/35 pt-3 md:col-span-4">
-            <p className="small mb-2">Our services</p>
-            <ul>
-              {services.map((s) => (
-                <li key={s.id}>
-                  <a href="#services" className="text-[clamp(34px,3.2vw,60px)] leading-[1.08] tracking-[-0.035em] transition-opacity hover:opacity-70">
-                    {s.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="border-t border-white/35 pt-3 md:col-span-8">
-            <p className="small mb-2">Explore our</p>
-            <a href="#work" className="text-[clamp(26px,2.2vw,40px)] tracking-[-0.03em] transition-opacity hover:opacity-70">
-              Projects
+    <footer className="tex-navy relative overflow-hidden">
+      <div className="gutter pt-[clamp(80px,8vw,110px)]">
+        <div className="flex flex-col gap-14 lg:flex-row lg:justify-between">
+          <div className="max-w-[320px]">
+            <a href="#top" aria-label={`${site.name}, back to top`} className="inline-block">
+              <BrandLogo className="h-auto w-[210px]" />
             </a>
-          </div>
-        </div>
-      </div>
-
-      <div className="gutter flex flex-col-reverse gap-8 py-10 md:flex-row md:items-center md:justify-between">
-        <nav aria-label="Footer">
-          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-[14px] text-soft">
-            {nav.map((l) => (
-              <li key={l.href}>
-                <a href={l.href} className="transition-colors hover:text-white">
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <a href="#top" aria-label={`${site.name}, back to top`} className="text-[20px]">
-          <Wordmark />
-        </a>
-      </div>
-
-      <div className="border-t border-line-dark">
-        <div className="gutter grid gap-10 py-8 md:grid-cols-12 md:gap-2">
-          <div className="small flex flex-col gap-1.5 md:col-span-3">
-            <p className="mb-2 text-[15px]">Studio</p>
-            <p>{site.studioAddress}</p>
-            <p>
-              {site.city}, {site.region}
+            <p className="mt-7 text-[17px] font-light leading-[1.6] text-ivory/80">
+              Design, construction and interiors, from first sketch to final key.
             </p>
-            <a href={`mailto:${site.email}`} className="mt-1 self-start border-b border-white">
-              E-mail
-            </a>
           </div>
-          <ul className="flex gap-5 text-[14px] md:col-span-4 md:col-start-9 md:justify-end">
-            {social.map((l) => (
-              <li key={l.label}>
-                <a href={l.href} target="_blank" rel="noopener noreferrer" className="border-b border-white pb-0.5">
-                  {l.label}
+          <div className="grid grid-cols-2 gap-x-14 gap-y-10 sm:grid-cols-3">
+            <div>
+              <p className={colTitle}>Services</p>
+              <ul>
+                {services.map((s) => (
+                  <li key={s.id}>
+                    <a href="#services" className={linkCls}>
+                      {s.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <nav aria-label="Footer">
+              <p className={colTitle}>Explore</p>
+              <ul>
+                {nav.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} className={linkCls}>
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="col-span-2 sm:col-span-1">
+              <p className={colTitle}>Studio</p>
+              <address className="text-[14px] not-italic leading-[1.9] text-ivory/90">
+                {site.studioLines.map((l) => (
+                  <span key={l} className="block">
+                    {l}
+                  </span>
+                ))}
+                {site.phones.map((p) => (
+                  <a key={p} href={`tel:+91${p.replace(/\s/g, "")}`} className="block hover:text-gold">
+                    {p}
+                  </a>
+                ))}
+                <a href={`mailto:${site.email}`} className={linkCls}>
+                  {site.email}
                 </a>
-              </li>
-            ))}
-          </ul>
+              </address>
+            </div>
+          </div>
         </div>
-      </div>
-
-      <div className="border-t border-line-dark">
-        <div className="gutter small flex flex-col gap-3 py-6 text-soft sm:flex-row sm:items-center sm:justify-between">
+        <div className="small mt-14 flex flex-col gap-3 text-ivory/60 sm:flex-row sm:justify-between">
           <span>
-            © {year} {site.name}. All rights reserved.
+            © {year} {site.name}
           </span>
-          <a href="#top" className="text-white">
+          <a href="#top" className="hover:text-ivory">
             Back to top <span aria-hidden="true">↑</span>
           </a>
         </div>
       </div>
+      <Drawing drawing={BUILDING_SECTION} amount={0.2} className="mt-10 block h-auto w-full text-gold/60" />
     </footer>
   );
 }
