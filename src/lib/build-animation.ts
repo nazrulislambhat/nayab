@@ -1,6 +1,8 @@
 /**
- * Footer "construction crew" animation: the building section is laid out, a tower crane lowers the floor
- * slabs, workers walk and climb, windows are fitted with sparks, then the crane leaves and the lights come on.
+ * Footer animation in three acts that follow the tagline:
+ *   Design: a drafting pencil sketches the house in faint lines.
+ *   Construction: a crew and a tower crane build it over the sketch.
+ *   Interiors: each room is furnished in line work, then the lamps and windows light up.
  * Everything is drawn into one SVG and driven by a single time value, so any frame can be rendered with
  * renderAt(t). Geometry matches the static drawing in drawings.ts (viewBox 1440 wide, ground at y 370).
  */
@@ -108,6 +110,48 @@ export function mountBuildAnimation(svg: SVGSVGElement, uid: string) {
   const label = el("text", { x: 1280, y: 396, "text-anchor": "end", fill: GOLD, "fill-opacity": 0.8, "font-size": 11, "letter-spacing": 2.6 });
   const labelFull = "SECTION A–A · 1:100";
 
+  // ---------- act captions (echo the tagline) ----------
+  const capText = el("text", { x: 320, y: -46, fill: GOLD, "font-size": 12, "letter-spacing": 3.4 });
+  const caps = ["DESIGN", "CONSTRUCTION", "INTERIORS"].map((t, i) => {
+    if (i > 0) {
+      const sep = el("tspan", { "fill-opacity": 0.35 }, capText);
+      sep.textContent = "   |   ";
+    }
+    const ts = el("tspan", {}, capText);
+    ts.textContent = t;
+    return ts;
+  });
+
+  // ---------- act 1: the sketch ----------
+  const SK = el("g", { stroke: IV, "stroke-opacity": 0.32, fill: "none", "stroke-width": 1 });
+  svg.insertBefore(SK, G);
+  const sketch = [
+    P("M320 370V60H1280V370", SK),
+    P("M310 60V30H1290V60", SK),
+    P("M320 210H1280", SK),
+    P("M612 360L844 210", SK),
+    P("M320 6H1280M320 0V12M1280 0V12", SK, { "stroke-opacity": 0.5 }),
+  ];
+  const skText = el("text", { x: 800, y: -2, "text-anchor": "middle", fill: IV, "fill-opacity": 0.5, "font-size": 10, "letter-spacing": 1.6 });
+
+  // ---------- act 3: furniture ----------
+  const FG = el("g", { stroke: GOLD, "stroke-opacity": 0.7, fill: "none", "stroke-width": 1.2, "stroke-linejoin": "round" });
+  const furniture: { e: SVGPathElement; a: number; d: number }[] = [
+    ["M360 360V326H376V360M504 360V326H520V360M376 340H504M376 340V312H504V340M376 360H504M418 340V314M462 340V314", 8.9, 0.6], // sofa
+    ["M538 338H596M544 338V360M590 338V360M562 338V328Q567 321 572 328V338", 9.15, 0.45], // coffee table and vase
+    ["M1050 220V276M1034 290L1042 276H1058L1066 290Z", 9.3, 0.5], // pendant lamp
+    ["M990 330H1110M1000 330V360M1100 330V360M960 360V318M960 336H984V360M1140 360V318M1140 336H1116V360", 9.45, 0.55], // dining
+    ["M1226 360L1230 342H1246L1250 360ZM1238 342C1230 330 1226 322 1220 312M1238 342C1241 328 1247 320 1256 314M1238 342C1236 330 1238 318 1241 304", 9.7, 0.45], // plant
+    ["M370 210V158H386V210M386 192H566Q574 192 574 200V210M386 192V182H562Q572 182 572 192M394 182Q400 170 424 172Q434 176 432 182", 9.6, 0.6], // bed
+    ["M584 210V186H612V210M584 198H612M598 186V176M589 176L594 164H602L607 176Z", 9.85, 0.45], // bedside lamp
+    ["M690 110H780V170H690ZM698 118H772V162H698ZM704 156L726 136L742 150L760 128L766 156", 9.9, 0.45], // framed art
+    ["M858 210V176H870V196H918V176H930V210M870 196V170Q894 162 918 170V196", 10.05, 0.45], // armchair
+    ["M1120 92Q1126 110 1120 128Q1114 146 1120 164Q1126 180 1120 190M1132 92Q1138 110 1132 128Q1126 146 1132 164Q1138 180 1132 190M1188 92Q1182 110 1188 128Q1194 146 1188 164Q1182 180 1188 190M1110 90H1206", 10.15, 0.55], // curtains
+    ["M1236 210V132M1220 132L1228 114H1244L1252 132ZM1226 210H1246", 10.3, 0.45], // floor lamp
+  ].map(([d, a, dur]) => ({ e: P(d as string, FG), a: a as number, d: dur as number }));
+  const lampGlowG = el("g", { filter: `url(#glow-${uid})` }, lightG);
+  const lamps = [[1050, 292, 26], [598, 178, 16], [1236, 134, 20]].map(([cx, cy, r]) => el("circle", { cx, cy, r, fill: GOLD, opacity: 0 }, lampGlowG));
+
   // ---------- crew, crane and scaffold ----------
   const OV = el("g", {});
   const crane = el("g", { stroke: IV, "stroke-opacity": 0.55, fill: "none" }, OV);
@@ -153,36 +197,86 @@ export function mountBuildAnimation(svg: SVGSVGElement, uid: string) {
     };
     return w;
   }
-  const W1 = worker(), W2 = worker(), W3 = worker(), W4 = worker();
+  const tsq = el("g", {}, OV);
+  el("path", { d: "M0 0H1440", stroke: IV, "stroke-opacity": 0.16, "stroke-dasharray": "6 6" }, tsq);
+  el("rect", { x: -4, y: -9, width: 46, height: 18, fill: IV, "fill-opacity": 0.12, stroke: IV, "stroke-opacity": 0.3 }, tsq);
+  const pen = el("g", {}, OV);
+  el("circle", { r: 12, fill: GOLD, opacity: 0.45, filter: `url(#glow-${uid})` }, pen);
+  const penBody = el("g", { transform: "rotate(-32)" }, pen);
+  el("path", { d: "M0 0L6 -16H-6Z", fill: GOLD }, penBody);
+  el("path", { d: "M-6 -16H6V-78H-6Z", fill: IV, "fill-opacity": 0.92 }, penBody);
+  el("path", { d: "M-6 -66H6V-72H-6Z", fill: GOLD }, penBody);
+  const penSteps: { e: SVGPathElement; a: number; d: number }[] = [];
+  let pt = 0.25;
+  for (const [e, d] of [[ground, 0.45], ...sketch.map((x) => [x, 0.3] as const)] as const) {
+    penSteps.push({ e, a: pt, d });
+    pt += d + 0.08;
+  }
+  const point = (e: SVGPathElement, v: number) => e.getPointAtLength((lengths.get(e) ?? 0) * clamp(v));
+
+  const W1 = worker(), W2 = worker(), W3 = worker();
   const sparkG = el("g", {}, OV);
   const sparks = Array.from({ length: 7 }, () => el("path", { stroke: "#F5D38A" }, sparkG));
 
-  const DUR = 12;
+  const DUR = 13.2;
 
   function renderAt(T: number) {
-    draw(ground, T / 0.8);
-    hatch.forEach((h) => draw(h, (T - 0.4) / 0.6));
-    mast.forEach((m) => draw(m, (T - 0.1) / 1));
-    draw(jib, (T - 0.6) / 0.9);
-    draw(jibz, (T - 0.7) / 0.9);
-    cab.setAttribute("opacity", String(clamp((T - 1.2) / 0.4)));
-    draw(slabs[0], (T - 1.0) / 0.6);
-    walls.forEach((w, i) => draw(w, (T - 1.5 - i * 0.08) / 1.1));
-    sc.forEach((x, i) => draw(x, (T - 1.8 - i * 0.25) / 0.8));
+    // Captions: the current act is bright; at the end all three are.
+    const act = T < 2.6 ? 0 : T < 8.8 ? 1 : T < 11.2 ? 2 : 3;
+    caps.forEach((c, i) => c.setAttribute("fill-opacity", String(act === 3 ? 0.85 : i === act ? 1 : 0.22)));
+    capText.setAttribute("opacity", String(clamp(T / 0.5)));
 
-    // The crane lowers the first floor (3.0 to 4.6s) and then the roof slab (5.2 to 6.8s).
-    const lift = (a: number, yEnd: number) => ({ on: T >= a - 0.6 && T < a + 1.6, y: lerp(-60, yEnd, io((T - a) / 1.6)), placed: T >= a + 1.6 });
-    const L1 = lift(3.0, slabY[1]), L2 = lift(5.2, slabY[2]);
+    // ---- Act 1: design ----
+    for (const x of penSteps) draw(x.e, (T - x.a) / x.d);
+    typeText(skText, "9 600", (T - 2.0) / 0.4);
+    const skFade = (T < 4 ? 1 : lerp(1, 0.35, clamp((T - 4) / 2))) * (1 - clamp((T - 9.5) / 1));
+    SK.setAttribute("opacity", String(skFade));
+    skText.setAttribute("opacity", String(skFade));
+    const first = penSteps[0], last = penSteps[penSteps.length - 1];
+    let pos: { x: number; y: number } | null = null;
+    if (T < first.a) {
+      const p1 = point(first.e, 0), v = io(T / first.a);
+      pos = { x: lerp(-60, p1.x, v), y: lerp(200, p1.y, v) };
+    }
+    for (let i = 0; !pos && i < penSteps.length; i++) {
+      const x = penSteps[i], nx = penSteps[i + 1];
+      if (T >= x.a && T <= x.a + x.d) pos = point(x.e, (T - x.a) / x.d);
+      else if (nx && T > x.a + x.d && T < nx.a) {
+        const p0 = point(x.e, 1), p1 = point(nx.e, 0), v = io((T - x.a - x.d) / (nx.a - x.a - x.d));
+        pos = { x: lerp(p0.x, p1.x, v), y: lerp(p0.y, p1.y, v) };
+      }
+    }
+    if (!pos) {
+      const p0 = point(last.e, 1), v = io((T - last.a - last.d) / 0.8);
+      pos = { x: lerp(p0.x, 1500, v), y: lerp(p0.y, -120, v) };
+    }
+    const penOut = clamp((T - last.a - last.d) / 0.8);
+    pen.setAttribute("transform", `translate(${pos.x} ${pos.y})`);
+    pen.setAttribute("opacity", String(1 - penOut));
+    tsq.setAttribute("transform", `translate(0 ${pos.y})`);
+    tsq.setAttribute("opacity", String(1 - penOut));
+
+    // ---- Act 2: construction ----
+    hatch.forEach((h) => draw(h, (T - 2.5) / 0.5));
+    mast.forEach((m) => draw(m, (T - 2.5) / 0.8));
+    draw(jib, (T - 2.9) / 0.7);
+    draw(jibz, (T - 3.0) / 0.7);
+    cab.setAttribute("opacity", String(clamp((T - 3.4) / 0.3)));
+    draw(slabs[0], (T - 3.0) / 0.5);
+    walls.forEach((w, i) => draw(w, (T - 3.4 - i * 0.06) / 0.9));
+    sc.forEach((x, i) => draw(x, (T - 3.5 - i * 0.2) / 0.6));
+    const lift = (a: number, yEnd: number) => ({ on: T >= a - 0.5 && T < a + 1.2, y: lerp(-60, yEnd, io((T - a) / 1.2)), placed: T >= a + 1.2 });
+    const L1 = lift(4.6, slabY[1]), L2 = lift(6.2, slabY[2]);
     const cur = L1.on ? L1 : L2.on ? L2 : null;
     let tx = 800, cy = -60;
     if (cur) cy = cur.y;
-    else if (T < 2.4) {
-      tx = lerp(1300, 800, io((T - 1.2) / 1.2));
-      cy = lerp(-100, -60, io((T - 1.2) / 1.2));
-    } else if (T >= 4.6 && T < 5.2) cy = lerp(slabY[1], -60, clamp((T - 4.6) / 0.6));
-    else if (T >= 6.8) {
-      cy = lerp(slabY[2], -100, clamp((T - 6.8) / 0.6));
-      tx = lerp(800, 1180, io((T - 7.3) / 1));
+    else if (T < 4.1) {
+      tx = lerp(1300, 800, io((T - 3.3) / 0.8));
+      cy = lerp(-100, -60, io((T - 3.3) / 0.8));
+    } else if (T >= 5.8 && T < 6.2) cy = lerp(slabY[1], -60, clamp((T - 5.8) / 0.4));
+    else if (T >= 7.4) {
+      cy = lerp(slabY[2], -100, clamp((T - 7.4) / 0.4));
+      tx = lerp(800, 1180, io((T - 7.7) / 0.8));
     }
     trolley.setAttribute("x", String(tx - 9));
     cable.setAttribute("d", `M${tx} -111V${cy - 46}`);
@@ -198,21 +292,19 @@ export function mountBuildAnimation(svg: SVGSVGElement, uid: string) {
     }
     draw(slabs[1], L1.placed ? 1 : 0);
     draw(slabs[2], L2.placed ? 1 : 0);
-    draw(parapet, (T - 6.9) / 0.5);
-
-    // Windows are fitted one by one, with sparks at the one being fixed.
+    draw(parapet, (T - 7.4) / 0.4);
     wins.forEach((w, i) => {
-      const v = (T - 7.2 - i * 0.16) / 0.25;
+      const v = (T - 7.5 - i * 0.1) / 0.2;
       draw(w, v);
       draw(mull[i], v);
     });
-    draw(stairs, (T - 8.0) / 0.9);
-    draw(stringer, (T - 8.4) / 0.4);
-    draw(rail, (T - 8.5) / 0.4);
-    draw(bal, (T - 8.6) / 0.5);
-    const wi = Math.floor((T - 7.2) / 0.16);
+    draw(stairs, (T - 8.0) / 0.7);
+    draw(stringer, (T - 8.3) / 0.3);
+    draw(rail, (T - 8.35) / 0.3);
+    draw(bal, (T - 8.4) / 0.4);
+    const wi = Math.floor((T - 7.5) / 0.1);
     sparks.forEach((sp, k) => {
-      if (T > 7.2 && T < 8.9 && wi >= 0 && wi < wins.length) {
+      if (T > 7.5 && T < 8.5 && wi >= 0 && wi < wins.length) {
         const yb = wi < 5 ? 360 : 210, x = wx[wi % 5] - 34;
         const ang = (k / 7) * Math.PI * 1.2 + Math.PI * 0.9 + ((T * 37) % 1) * 0.4;
         const r = 6 + ((T * 53 + k * 7) % 1) * 10;
@@ -220,37 +312,33 @@ export function mountBuildAnimation(svg: SVGSVGElement, uid: string) {
         sp.setAttribute("opacity", "0.9");
       } else sp.setAttribute("opacity", "0");
     });
-
-    // The crane swings away and the scaffold comes down.
-    crane.setAttribute("opacity", String(1 - clamp((T - 9.4) / 0.8)));
-    crane.setAttribute("transform", `translate(${io((T - 9.4) / 1.2) * 160} 0)`);
-    scf.setAttribute("opacity", String(1 - clamp((T - 9.6) / 0.6)));
-
-    // Crew.
-    const ph = T * 7;
-    const w1x = T < 3.2 ? lerp(-30, 250, clamp(T / 3.2)) : lerp(250, 560, clamp((T - 6.2) / 2.4));
+    crane.setAttribute("opacity", String(clamp((T - 2.45) / 0.25) * (1 - clamp((T - 8.5) / 0.7))));
+    crane.setAttribute("transform", `translate(${io((T - 8.5) / 1) * 160} 0)`);
+    scf.setAttribute("opacity", String(1 - clamp((T - 8.6) / 0.5)));
+    const ph = T * 7, crewOut = 1 - clamp((T - 9.0) / 0.6);
+    const w1x = T < 5 ? lerp(-30, 250, clamp((T - 2.6) / 2.4)) : lerp(250, 700, clamp((T - 6.6) / 2));
     W1.setAttribute("transform", `translate(${w1x} 370)`);
-    W1.pose(ph, T < 3.2 || (T > 6.2 && T < 8.6), false);
-    W3.setAttribute("transform", `translate(1310 ${T < 5 ? lerp(370, 210, clamp((T - 2.6) / 2.4)) : 210})`);
-    W3.pose(ph * 1.3, false, T > 2.6 && T < 5);
-    W3.setAttribute("opacity", String((T > 2.4 ? 1 : 0) * (1 - clamp((T - 9.6) / 0.6))));
-    W2.setAttribute("transform", `translate(${520 + Math.sin((T - 4.8) * 0.9) * 130} ${slabY[1]})`);
+    W1.pose(ph, (T > 2.6 && T < 5) || (T > 6.6 && T < 8.6), false);
+    W1.setAttribute("opacity", String((T > 2.6 ? 1 : 0) * crewOut));
+    W3.setAttribute("transform", `translate(1310 ${T < 6 ? lerp(370, 210, clamp((T - 4) / 2)) : 210})`);
+    W3.pose(ph * 1.3, false, T > 4 && T < 6);
+    W3.setAttribute("opacity", String((T > 3.9 ? 1 : 0) * crewOut));
+    W2.setAttribute("transform", `translate(${520 + Math.sin((T - 6) * 0.9) * 130} ${slabY[1]})`);
     W2.pose(ph, true, false);
-    W2.setAttribute("opacity", String(clamp((T - 4.8) / 0.4)));
-    W4.setAttribute("transform", `translate(${860 + Math.sin((T - 7) * 0.8) * 160} ${slabY[2]})`);
-    W4.pose(ph, true, false);
-    W4.setAttribute("opacity", String(clamp((T - 7) / 0.4)));
+    W2.setAttribute("opacity", String(clamp((T - 6) / 0.4) * crewOut));
 
-    // Levels, label, then the lights come on.
-    markers.forEach((m, i) => draw(m, (T - 9.6 - i * 0.15) / 0.4));
-    mtext.forEach((m, i) => typeText(m.e, m.full, (T - 9.9 - i * 0.15) / 0.4));
-    typeText(label, labelFull, (T - 10) / 0.8);
-    const lv = (T - 10.2) / 1.4;
+    // ---- Act 3: interiors ----
+    furniture.forEach((x) => draw(x.e, (T - x.a) / x.d));
+    markers.forEach((m, i) => draw(m, (T - 10.6 - i * 0.12) / 0.35));
+    mtext.forEach((m, i) => typeText(m.e, m.full, (T - 10.8 - i * 0.12) / 0.35));
+    typeText(label, labelFull, (T - 10.9) / 0.7);
+    const lv = (T - 11.2) / 1.4;
     lights.forEach((l, i) => {
       const k = clamp(lv * 1.6 - i * 0.06);
       l.setAttribute("opacity", String(0.14 * k));
       glows[i].setAttribute("opacity", String(0.22 * k));
     });
+    lamps.forEach((l, i) => l.setAttribute("opacity", String(0.55 * clamp((T - 11.1 - i * 0.15) / 0.8))));
   }
 
   renderAt(0);

@@ -5,9 +5,9 @@ import { useEffect, useId, useRef } from "react";
 import { BUILD_VIEWBOX, mountBuildAnimation } from "@/lib/build-animation";
 
 /**
- * The footer's building section, built by a small crew when it scrolls into view: walls rise, a crane lowers
- * the floors, windows are fitted, then the crane leaves and the lights come on. Plays once; with reduced motion
- * the finished drawing is shown straight away. Decorative only.
+ * The footer's building section in three acts when it scrolls into view: a pencil sketches it (design), a crew
+ * and crane build it (construction), then the rooms are furnished and the lamps come on (interiors). Plays once;
+ * with reduced motion the finished, furnished house is shown straight away. Decorative only.
  */
 export function FooterBuild({ className = "" }: { className?: string }) {
   const ref = useRef<SVGSVGElement>(null);
