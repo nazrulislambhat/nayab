@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Intro } from "@/components/Intro";
 import { Process } from "@/components/Process";
-import { FxSection, FxSwitcher, SectionFxProvider } from "@/components/SectionFx";
+import { FxSection, SectionFxProvider } from "@/components/SectionFx";
 import { Services } from "@/components/Services";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 import { Work } from "@/components/Work";
@@ -28,26 +28,25 @@ export default function Home() {
           <FxSection index={0}>
             <Hero />
           </FxSection>
-          <FxSection index={1} sheet="A-02 · Approach">
+          <FxSection index={1}>
             <Approach />
           </FxSection>
-          <FxSection index={2} sheet="A-03 · Services">
+          <FxSection index={2}>
             <Services />
           </FxSection>
-          <FxSection index={3} sheet="A-04 · Work">
+          <FxSection index={3}>
             <Work />
           </FxSection>
-          <FxSection index={4} sheet="A-05 · Process">
+          <FxSection index={4}>
             <Process />
           </FxSection>
-          <FxSection index={5} sheet="A-06 · Contact">
+          <FxSection index={5}>
             <Contact />
           </FxSection>
         </main>
-        <FxSection index={6} sheet="A-07 · Studio">
+        <FxSection index={6}>
           <Footer />
         </FxSection>
-        <FxSwitcher />
       </SectionFxProvider>
       <WhatsAppWidget />
       <script
