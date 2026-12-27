@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Intro } from "@/components/Intro";
 import { Process } from "@/components/Process";
+import { FxSection, SectionFxProvider } from "@/components/SectionFx";
 import { Services } from "@/components/Services";
 import { WhatsAppWidget } from "@/components/WhatsAppWidget";
 import { Work } from "@/components/Work";
@@ -22,15 +23,31 @@ export default function Home() {
         Skip to content
       </a>
       <Header />
-      <main id="main" className="flex-1">
-        <Hero />
-        <Approach />
-        <Services />
-        <Work />
-        <Process />
-        <Contact />
-      </main>
-      <Footer />
+      <SectionFxProvider>
+        <main id="main" className="flex-1">
+          <FxSection index={0}>
+            <Hero />
+          </FxSection>
+          <FxSection index={1}>
+            <Approach />
+          </FxSection>
+          <FxSection index={2}>
+            <Services />
+          </FxSection>
+          <FxSection index={3}>
+            <Work />
+          </FxSection>
+          <FxSection index={4}>
+            <Process />
+          </FxSection>
+          <FxSection index={5}>
+            <Contact />
+          </FxSection>
+        </main>
+        <FxSection index={6}>
+          <Footer />
+        </FxSection>
+      </SectionFxProvider>
       <WhatsAppWidget />
       <script
         type="application/ld+json"
