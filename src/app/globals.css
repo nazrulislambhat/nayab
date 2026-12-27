@@ -427,3 +427,138 @@ button:disabled,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Section transitions (data-fx on <html>, variables from SectionFx.tsx) ---------- */
+.fx-sec {
+  --in: 1;
+  --out: 0;
+}
+.fx-shade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgb(12 14 20);
+  opacity: 0;
+}
+.fx-edge,
+.fx-divider {
+  display: none;
+}
+
+/* 1. Stacked sheets: each section sticks, the next slides over it; the one underneath shrinks and darkens. */
+[data-fx="stack"] .fx-sec {
+  position: sticky;
+  top: var(--stick, 0px);
+}
+[data-fx="stack"] .fx-inner {
+  transform: scale(calc(1 - 0.06 * var(--out)));
+  transform-origin: 50% 0;
+}
+[data-fx="stack"] .fx-shade {
+  opacity: calc(0.28 * var(--out));
+}
+[data-fx="stack"] .fx-sec + .fx-sec > .fx-inner {
+  box-shadow: 0 -24px 48px rgb(12 14 20 / 0.25);
+}
+
+/* 2. Chamfer cut: the top edge arrives slanted with a cut corner, and straightens as it scrolls in. */
+[data-fx="chamfer"] .fx-sec:not(:first-child) {
+  clip-path: polygon(
+    0 calc((1 - var(--in)) * 14vh),
+    calc(100% - (1 - var(--in)) * 160px) 0,
+    100% calc((1 - var(--in)) * 160px),
+    100% 100%,
+    0 100%
+  );
+  margin-top: calc((1 - var(--in)) * -7vh);
+}
+[data-fx="chamfer"] .fx-sec:not(:first-child) .fx-edge {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 41;
+  pointer-events: none;
+  opacity: calc(1 - var(--in));
+}
+
+/* 3. Aperture: the section opens from the sides like a pair of doors. */
+[data-fx="aperture"] .fx-sec:not(:first-child) {
+  clip-path: inset(0 calc((1 - var(--in)) * 16%) 0 calc((1 - var(--in)) * 16%));
+}
+/* Gold door edges travel with the opening. */
+[data-fx="aperture"] .fx-sec:not(:first-child) > .fx-inner::before,
+[data-fx="aperture"] .fx-sec:not(:first-child) > .fx-inner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 41;
+  width: 1.5px;
+  background: var(--gold);
+  opacity: calc((1 - var(--in)) * 1.4);
+  pointer-events: none;
+}
+[data-fx="aperture"] .fx-sec:not(:first-child) > .fx-inner::before {
+  left: calc((1 - var(--in)) * 16% / 0.96 * 1.04);
+}
+[data-fx="aperture"] .fx-sec:not(:first-child) > .fx-inner::after {
+  right: calc((1 - var(--in)) * 16% / 0.96 * 1.04);
+}
+[data-fx="aperture"] .fx-sec:not(:first-child) > .fx-inner {
+  transform: scale(calc(0.96 + 0.04 * var(--in)));
+  transform-origin: 50% 0;
+}
+
+/* 4. Drawing dividers: a measurement line and sheet label draw in, then the section rises. */
+[data-fx="dividers"] .fx-divider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-block: 28px;
+}
+[data-fx="dividers"] .fx-divider-line {
+  position: relative;
+  height: 1px;
+  flex: 1;
+  background: var(--gold);
+  transform: scaleX(var(--in));
+  transform-origin: left;
+}
+[data-fx="dividers"] .fx-divider-line::before,
+[data-fx="dividers"] .fx-divider-line::after {
+  content: "";
+  position: absolute;
+  top: -6px;
+  height: 12px;
+  width: 1px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+[data-fx="dividers"] .fx-divider-line::before {
+  left: 0;
+}
+[data-fx="dividers"] .fx-divider-line::after {
+  right: 0;
+}
+[data-fx="dividers"] .fx-divider-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  opacity: var(--in);
+}
+[data-fx="dividers"] .fx-sec:not(:first-child) > .fx-inner {
+  opacity: calc(0.25 + 0.75 * var(--in));
+  transform: translateY(calc((1 - var(--in)) * 70px));
+}
+
+/* 5. Recede and rise: the section you leave drifts back and fades; the next one rises to meet you. */
+[data-fx="depth"] .fx-inner {
+  transform: translateY(calc((1 - var(--in)) * 90px - var(--out) * 50px)) scale(calc(1 - 0.03 * var(--out)));
+  transform-origin: 50% 100%;
+  opacity: calc(1 - 0.45 * var(--out));
+}
