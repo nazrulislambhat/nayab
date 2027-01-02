@@ -90,6 +90,7 @@ export function mountNHouse(svg: SVGSVGElement, uid: string, mode: NHouseMode, r
   const bandFill = el("path", { d: "M608 20H655L945 310V470L608 133Z", fill: "#3B3120", opacity: 0 }, fills);
   const roomFill = el("path", { d: "M608 133L945 470H608Z", fill: `url(#nh-room-${uid})`, opacity: 0 }, fills);
   const triFill = el("path", { d: "M787 20H945V178Z", fill: `url(#nh-tri-${uid})`, opacity: 0 }, fills);
+  const artFill = el("rect", { x: 658, y: 367, width: 60, height: 43, fill: "#1F2A4D", opacity: 0 }, fills); // navy window above the sofa
   const glowG = el("g", { filter: glowUrl }, fills);
   const glows = [[636, 283, 22], [783, 393, 18], [908, 56, 14]].map(([cx, cy, r]) => el("circle", { cx, cy, r, fill: "#F5D38A", opacity: 0 }, glowG));
 
@@ -249,6 +250,7 @@ export function mountNHouse(svg: SVGSVGElement, uid: string, mode: NHouseMode, r
     draw(triLamp, (i - 0.7) / 0.5);
     furniture.forEach((f, k) => draw(f, (i - 0.6 - k * 0.45) / 0.6));
     furniture[4].setAttribute("fill-opacity", String(clamp((i - 2.8) / 0.5)));
+    op(artFill, (i - 1.2) / 0.5);
     const lamps = clamp((i - 3.4) / 1);
     for (const f of [furniture[0], furniture[3], triLamp]) f.setAttribute("fill-opacity", String(0.9 * lamps));
     glows.forEach((g, k) => op(g, 0.3 * clamp(lamps * 1.4 - k * 0.12)));
