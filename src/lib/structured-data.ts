@@ -19,7 +19,7 @@ export function homeStructuredData() {
     email: site.email,
     logo: `${site.url}/brand/icon-512.png`,
     image: [`${site.url}/opengraph-image.jpg`, `${site.url}/images/hero-living.jpg`],
-    knowsAbout: ["Interior design", "Architectural design", "Construction", "Bespoke joinery", "3D visualisation"],
+    knowsAbout: ["Architectural design", "3D visualisation", "Construction", "Interior design", "Bespoke joinery"],
     makesOffer: services.map((s) => ({
       "@type": "Offer",
       itemOffered: { "@type": "Service", name: s.title, description: s.body },

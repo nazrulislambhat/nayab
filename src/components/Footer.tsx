@@ -19,7 +19,7 @@ async function copyrightYear() {
 const colTitle = "eyebrow mb-4 text-[10px] text-gold";
 const linkCls = "line-link min-h-0 py-1 text-[14px] text-ivory/90 after:bottom-0.5 hover:text-ivory";
 
-/** Blueprint footer: logo, links and studio details over a building section that is designed, built and furnished on scroll. */
+/** Blueprint footer: logo, links and studio details, then the N house, which is designed, built and furnished on scroll. */
 export async function Footer() {
   const year = await copyrightYear();
   return (
@@ -88,7 +88,7 @@ export async function Footer() {
           </a>
         </div>
       </div>
-      <FooterBuild className="mt-4 block h-auto w-full" />
+      <FooterBuild className="mt-10 md:mt-16" />
     </footer>
   );
 }

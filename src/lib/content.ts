@@ -120,4 +120,4 @@ export const processSteps = [
   { title: "Build and handover", body: "Our team builds, finishes and hands you the keys." },
 ] as const;
 
-export const projectTypes = ["Interiors", "Design", "Construction", "Design + build (all three)"] as const;
+export const projectTypes = ["Design", "Construction", "Interiors", "Design, construction and interiors (all three)"] as const;
