@@ -2,10 +2,10 @@ export const site = {
   name: "Nayab Spaces",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://nayabspaces.com",
   /** Short positioning line, used in titles and the share image. */
-  tagline: "Interior design and build studio for homes and workplaces",
+  tagline: "Design, construction and interiors for homes and workplaces",
   /** Search and share description: aim for 120 to 160 characters. */
   description:
-    "Nayab Spaces designs and builds interiors for homes and workplaces: space planning, 3D design, bespoke joinery and construction, from first sketch to handover.",
+    "Nayab Spaces is a design, construction and interiors studio for homes and workplaces: architectural design, site construction and turnkey interiors, from first sketch to handover.",
   email: "studio@nayabspaces.com",
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
   whatsappMessage: "Hi Nayab Spaces, I'd like to discuss a project.",

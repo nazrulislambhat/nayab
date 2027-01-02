@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   publisher: site.name,
-  category: "Interior design",
+  category: "Design, construction and interiors",
   alternates: {
     canonical: "/",
   },
