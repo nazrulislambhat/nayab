@@ -48,13 +48,13 @@ export function mountNHouse(svg: SVGSVGElement, uid: string, mode: NHouseMode, r
 
   const defs = el("defs", {});
   const glowF = el("filter", { id: `nh-glow-${uid}`, x: "-80%", y: "-80%", width: "260%", height: "260%" }, defs);
-  el("feGaussianBlur", { stdDeviation: 7 }, glowF);
+  el("feGaussianBlur", { stdDeviation: 8 }, glowF);
   const room = el("linearGradient", { id: `nh-room-${uid}`, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-  el("stop", { offset: 0, "stop-color": "#6E5628" }, room);
-  el("stop", { offset: 1, "stop-color": "#9A7837" }, room);
+  el("stop", { offset: 0, "stop-color": "#72572D" }, room);
+  el("stop", { offset: 1, "stop-color": "#4B3D29" }, room);
   const tri = el("linearGradient", { id: `nh-tri-${uid}`, x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
-  el("stop", { offset: 0, "stop-color": "#A9843F" }, tri);
-  el("stop", { offset: 1, "stop-color": "#5C4822" }, tri);
+  el("stop", { offset: 0, "stop-color": "#7A5C2D" }, tri);
+  el("stop", { offset: 1, "stop-color": "#52422A" }, tri);
   const hband = el("clipPath", { id: `nh-hband-${uid}` }, defs);
   el("rect", { x: 0, y: 470, width: 1440, height: 16 }, hband);
   const glowUrl = `url(#nh-glow-${uid})`;
@@ -91,7 +91,7 @@ export function mountNHouse(svg: SVGSVGElement, uid: string, mode: NHouseMode, r
   const roomFill = el("path", { d: "M608 133L945 470H608Z", fill: `url(#nh-room-${uid})`, opacity: 0 }, fills);
   const triFill = el("path", { d: "M787 20H945V178Z", fill: `url(#nh-tri-${uid})`, opacity: 0 }, fills);
   const glowG = el("g", { filter: glowUrl }, fills);
-  const glows = [[636, 285, 26], [783, 395, 24], [908, 58, 18], [690, 430, 44]].map(([cx, cy, r]) => el("circle", { cx, cy, r, fill: "#F5D38A", opacity: 0 }, glowG));
+  const glows = [[636, 283, 22], [783, 393, 18], [908, 56, 14]].map(([cx, cy, r]) => el("circle", { cx, cy, r, fill: "#F5D38A", opacity: 0 }, glowG));
 
   // ---------- line work ----------
   const O = el("g", { stroke: GOLD, fill: "none", "stroke-width": 1.6 });
@@ -123,9 +123,9 @@ export function mountNHouse(svg: SVGSVGElement, uid: string, mode: NHouseMode, r
   const furniture = [
     P("M636 165V268M625 279A11 11 0 0 1 647 279Z", O, { fill: "#F5D38A", "fill-opacity": 0 }), // pendant lamp
     P("M658 367H718V410H658ZM664 402L680 384L690 394L703 378L712 402", O), // framed art
-    P("M628 468V446H636V458H757V446H765V468M636 458V440H757V458M628 468H765", O), // sofa
+    P("M629 468V446H642V468ZM755 468V446H767V468ZM642 450V437H755V450M698 437V450M642 468V450H755V468", O), // sofa
     P("M783 468V397M775 397L779 385H787L791 397Z", O, { fill: "#F5D38A", "fill-opacity": 0 }), // floor lamp
-    P("M812 468L815 452H842L845 468ZM828 452C822 440 818 434 812 428M828 452C830 440 836 434 844 430M828 452C827 442 828 434 830 424", O), // plant
+    P("M813 470V455H846V470M829 455C824 444 820 438 814 432M829 455C831 444 836 438 843 434M829 455C828 445 829 437 831 428", O, { fill: "#1B2441", "fill-opacity": 0 }), // plant in a navy pot
   ];
 
   // ---------- dimensions ----------
@@ -248,9 +248,10 @@ export function mountNHouse(svg: SVGSVGElement, uid: string, mode: NHouseMode, r
     draw(triWall, (i - 0.6) / 0.4);
     draw(triLamp, (i - 0.7) / 0.5);
     furniture.forEach((f, k) => draw(f, (i - 0.6 - k * 0.45) / 0.6));
+    furniture[4].setAttribute("fill-opacity", String(clamp((i - 2.8) / 0.5)));
     const lamps = clamp((i - 3.4) / 1);
     for (const f of [furniture[0], furniture[3], triLamp]) f.setAttribute("fill-opacity", String(0.9 * lamps));
-    glows.forEach((g, k) => op(g, 0.38 * clamp(lamps * 1.4 - k * 0.12)));
+    glows.forEach((g, k) => op(g, 0.3 * clamp(lamps * 1.4 - k * 0.12)));
     label(2, (i - 0.2) / 1.2, i > 0 && i < 4.6);
     if (i > 4.6) for (const k of [0, 1, 2]) label(k, 1, false);
   }
